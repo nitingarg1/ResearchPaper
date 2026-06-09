@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "skillName": "IEEE Research Paper Writing",
+    "version": "1.0",
+    "author": "OpenCode Skill Development",
+    "lastUpdated": "2025-06-09"
+  },
+  "aiDetection": {
+    "threshold": 15,
+    "thresholdUnits": "percentage",
+    "description": "Maximum allowed AI detection percentage (averaged across 4 tools)",
+    "hardGate": true,
+    "tools": [
+      {
+        "name": "Originality.ai",
+        "apiEndpoint": "https://api.originality.ai/api/v2/detect",
+        "apiKeyRequired": true,
+        "configKey": "ORIGINALITY_API_KEY",
+        "enabled": true,
+        "weight": 0.25
+      },
+      {
+        "name": "Turnitin",
+        "apiEndpoint": "https://api.turnitin.com/v1/similarity",
+        "apiKeyRequired": true,
+        "configKey": "TURNITIN_API_KEY",
+        "enabled": true,
+        "weight": 0.25
+      },
+      {
+        "name": "GPTZero",
+        "apiEndpoint": "https://api.gptzero.me/v2/predict",
+        "apiKeyRequired": true,
+        "configKey": "GPTZERO_API_KEY",
+        "enabled": true,
+        "weight": 0.25
+      },
+      {
+        "name": "Content at Scale",
+        "apiEndpoint": "https://api.contentatscale.ai/api/detect",
+        "apiKeyRequired": true,
+        "configKey": "CONTENTSCALE_API_KEY",
+        "enabled": true,
+        "weight": 0.25
+      }
+    ]
+  },
+  "sources": {
+    "minimumSources": 10,
+    "recommendedSources": 15,
+    "maximumSources": 30,
+    "preferredVenues": [
+      "IEEE Transactions",
+      "IEEE journals",
+      "IEEE conferences",
+      "ACM conferences",
+      "arXiv preprints"
+    ],
+    "searchEngines": [
+      {
+        "name": "Google Scholar",
+        "url": "https://scholar.google.com/",
+        "enabled": true
+      },
+      {
+        "name": "IEEE Xplore",
+        "url": "https://ieeexplore.ieee.org/",
+        "enabled": true
+      },
+      {
+        "name": "arXiv",
+        "url": "https://arxiv.org/",
+        "enabled": true
+      },
+      {
+        "name": "ResearchGate",
+        "url": "https://www.researchgate.net/",
+        "enabled": true
+      }
+    ]
+  },
+  "ieeeStandards": {
+    "conferenceFormat": {
+      "pageRange": "8-12",
+      "columnFormat": "two-column",
+      "sections": [
+        "Abstract",
+        "Introduction",
+        "Related Work",
+        "Methodology",
+        "Results",
+        "Discussion",
+        "Conclusion",
+        "References"
+      ]
+    },
+    "journalFormat": {
+      "pageRange": "15-20+",
+      "columnFormat": "two-column",
+      "sections": [
+        "Abstract",
+        "Introduction",
+        "Related Work",
+        "Methodology",
+        "Results",
+        "Discussion",
+        "Implications",
+        "Conclusion",
+        "References"
+      ]
+    },
+    "formatting": {
+      "font": "Times New Roman",
+      "fontSize": "10-12",
+      "marginTop": "0.75 inches",
+      "marginBottom": "0.75 inches",
+      "marginLeft": "0.625 inches",
+      "marginRight": "0.625 inches",
+      "lineSpacing": "single"
+    },
+    "abstract": {
+      "minimumWords": 100,
+      "maximumWords": 150,
+      "required": true
+    },
+    "citations": {
+      "format": "IEEE numeric",
+      "style": "[1], [2], [3]",
+      "referenceFormat": "[#] Author Initials. Last, \"Title,\" Journal/Conference, vol., pp., Year.",
+      "minimumCitations": 10,
+      "recommendedCitations": 15,
+      "maximumCitations": 30
+    }
+  },
+  "factChecking": {
+    "enabled": true,
+    "hardGate": true,
+    "requiredVerificationRate": 100,
+    "claimTypes": [
+      "numerical",
+      "historical",
+      "technical_specification",
+      "research_finding",
+      "statistical"
+    ],
+    "verificationSources": [
+      "Google Scholar",
+      "IEEE Xplore",
+      "arXiv",
+      "Official Documentation",
+      "Government Resources",
+      "Peer-reviewed Publications"
+    ]
+  },
+  "executionApproaches": {
+    "guided": {
+      "name": "Guided Conversation",
+      "duration": "3-4 hours",
+      "description": "Section-by-section writing with user feedback",
+      "enabled": true
+    },
+    "batch": {
+      "name": "Batch Processing",
+      "duration": "1-2 hours",
+      "description": "End-to-end generation with minimal interruption",
+      "enabled": true
+    },
+    "modular": {
+      "name": "Modular Workflow",
+      "duration": "2-3 hours",
+      "description": "User selects specific modules to execute",
+      "enabled": true
+    }
+  },
+  "directories": {
+    "samplePapersPath": "/Users/nitingarg/Personal/ResearchPapers/Sample/",
+    "userWritingSamplesPath": "/Users/nitingarg/Personal/ResearchPapers/Mine/",
+    "outputPath": "./generated-papers/",
+    "templatePath": "./skills/writing-ieee-research-papers/templates/",
+    "workflowPath": "./skills/writing-ieee-research-papers/skill-workflows/"
+  },
+  "apiKeys": {
+    "ORIGINALITY_API_KEY": "CONFIGURE_ME",
+    "TURNITIN_API_KEY": "CONFIGURE_ME",
+    "GPTZERO_API_KEY": "CONFIGURE_ME",
+    "CONTENTSCALE_API_KEY": "CONFIGURE_ME"
+  },
+  "features": {
+    "styleProfileAnalysis": {
+      "enabled": true,
+      "extractFrom": "userWritingSamplesPath"
+    },
+    "sourceAutoDiscovery": {
+      "enabled": true,
+      "searchEngines": ["Google Scholar", "IEEE Xplore", "arXiv"]
+    },
+    "aiDetectionTesting": {
+      "enabled": true,
+      "multipleTools": 4,
+      "thresholdPercentage": 15
+    },
+    "factCheckingVerification": {
+      "enabled": true,
+      "requiredVerificationRate": 100,
+      "allowUserOverride": true
+    },
+    "citationAudit": {
+      "enabled": true,
+      "ieeeCompliance": true
+    }
+  }
+}
