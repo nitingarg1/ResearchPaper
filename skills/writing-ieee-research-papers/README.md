@@ -1,6 +1,16 @@
 # IEEE Research Paper Writing Skill
 
-A comprehensive OpenCode skill for writing publication-ready IEEE-format research papers with authentic voice preservation, three execution workflows, and mandatory AI detection/fact-checking verification.
+A comprehensive OpenCode skill for writing publication-ready IEEE/ACM research papers with measured voice preservation, three execution workflows, bundled Python tooling, and real local verification (optional detection APIs).
+
+## Scripts (verified)
+
+```
+python scripts/smoke_test.py        # sanity-check all scripts
+python scripts/extract_corpus.py --mode parse --in <Sample/>   # measured style profile
+python scripts/verify_paper.py paper.md --corpus corpus_stats.json  # real metrics
+python scripts/to_ieee_docx.py paper.docx                      # IEEE two-column export
+```
+`verify_paper.py` is stdlib-only; `extract_corpus.py`/`to_ieee_docx.py` use python-docx/pdfplumber/Pillow when handling .docx/.pdf.
 
 ## Overview
 
@@ -43,12 +53,10 @@ This skill automates the entire research paper writing process while maintaining
 
 ### Mandatory Verification (Hard Gate)
 
-**Part 1: AI Detection & Fact-Checking**
-- Submits paper to 4 AI detection tools (averaged)
-- Target: < 15% AI detection score
-- Identifies all factual claims
-- Verifies claims against authoritative sources
-- User approves corrections
+**Part 1: Local Metrics & Fact-Checking**
+- Runs `scripts/verify_paper.py` for MEASURED Flesch, sentence variance, AI-tell + citation/abstract counts, style-match — no API needed
+- Optional: 2 detection tools if keys configured (target < 15%, not the goal)
+- Identifies all factual claims, verifies against sources, user approves corrections
 
 **Part 2: Citation Audit & Report**
 - Audits all citations for IEEE compliance
@@ -63,16 +71,9 @@ This skill automates the entire research paper writing process while maintaining
    ~/.config/opencode/skills/writing-ieee-research-papers/
    ```
 
-2. Configure API keys in `config.json`:
+2. (Optional) Add detection API keys in `config.json` — leave blank to skip; local verification needs none:
    ```json
-   {
-     "apiKeys": {
-       "ORIGINALITY_API_KEY": "your-key-here",
-       "TURNITIN_API_KEY": "your-key-here",
-       "GPTZERO_API_KEY": "your-key-here",
-       "CONTENTSCALE_API_KEY": "your-key-here"
-     }
-   }
+   { "apiKeys": { "ORIGINALITY_API_KEY": "", "GPTZERO_API_KEY": "" } }
    ```
 
 3. Update directory paths in `config.json` for your system:
@@ -253,7 +254,8 @@ To obtain keys:
 
 Key configuration thresholds:
 
-- **AI Detection**: 15% (averaged across 4 tools)
+- **Local gates**: abstract 100-250 words, citations ≥10, style-match ≥70% (verify_paper.py)
+- **AI Detection**: 15% (optional, only if API keys set)
 - **Minimum Sources**: 10
 - **Recommended Sources**: 15
 - **Maximum Sources**: 30

@@ -1,0 +1,86 @@
+{
+  "dir": "/Users/nitingarg/Personal/ResearchPapers/Mine/Governance-Paper/experiment-v3/runs/default",
+  "n_families": 2,
+  "samples_per_cell": 2,
+  "arms": [
+    "A0",
+    "A2",
+    "A1"
+  ],
+  "per_arm_adherence": {
+    "A0": {
+      "adherence_pct": 75.0,
+      "family_mean_pct": 75.0,
+      "ci95": [
+        50.0,
+        100.0
+      ]
+    },
+    "A2": {
+      "adherence_pct": 100.0,
+      "family_mean_pct": 100.0,
+      "ci95": [
+        100.0,
+        100.0
+      ]
+    },
+    "A1": {
+      "adherence_pct": 100.0,
+      "family_mean_pct": 100.0,
+      "ci95": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "family_level_table": {
+    "divide": {
+      "A0": 50.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "parse_int": {
+      "A0": 100.0,
+      "A2": 100.0,
+      "A1": 100.0
+    }
+  },
+  "paired_family_tests": {
+    "A1_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 0.0,
+      "p": 0.31731050786291415
+    },
+    "A2_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 0.0,
+      "p": 0.31731050786291415
+    },
+    "A1_vs_A2": {
+      "test": "wilcoxon",
+      "stat": null,
+      "p": 1.0,
+      "note": "all ties"
+    }
+  },
+  "mixed_effects": {
+    "A1_vs_A0": {
+      "method": "GEE(exchangeable, cluster=family)",
+      "coef_is_b": 26.467432417993376,
+      "p": 1.0628536011341527e-111,
+      "or": 312363189915.4759
+    },
+    "A1_vs_A2": {
+      "method": "GEE(exchangeable, cluster=family)",
+      "coef_is_b": -1.3652814880994178e-14,
+      "p": NaN,
+      "or": 0.9999999999999863
+    }
+  },
+  "interpretation": {
+    "spec_beats_cot": false,
+    "spec_minus_cot_pts": 0.0,
+    "cot_minus_direct_pts": 25.0,
+    "decisive_contrast": "A1_vs_A2"
+  }
+}

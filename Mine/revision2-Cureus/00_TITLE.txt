@@ -1,0 +1,1 @@
+Resilient Payment Infrastructure for High-Scale Insurance Platforms: A Distributed Systems Framework for Reducing Failures Across Check, EFT, and Digital Payment Journeys

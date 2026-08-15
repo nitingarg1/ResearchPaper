@@ -5,45 +5,28 @@
     "author": "OpenCode Skill Development",
     "lastUpdated": "2025-06-09"
   },
-  "aiDetection": {
-    "threshold": 15,
-    "thresholdUnits": "percentage",
-    "description": "Maximum allowed AI detection percentage (averaged across 4 tools)",
-    "hardGate": true,
-    "tools": [
-      {
-        "name": "Originality.ai",
-        "apiEndpoint": "https://api.originality.ai/api/v2/detect",
-        "apiKeyRequired": true,
-        "configKey": "ORIGINALITY_API_KEY",
-        "enabled": true,
-        "weight": 0.25
-      },
-      {
-        "name": "Turnitin",
-        "apiEndpoint": "https://api.turnitin.com/v1/similarity",
-        "apiKeyRequired": true,
-        "configKey": "TURNITIN_API_KEY",
-        "enabled": true,
-        "weight": 0.25
-      },
-      {
-        "name": "GPTZero",
-        "apiEndpoint": "https://api.gptzero.me/v2/predict",
-        "apiKeyRequired": true,
-        "configKey": "GPTZERO_API_KEY",
-        "enabled": true,
-        "weight": 0.25
-      },
-      {
-        "name": "Content at Scale",
-        "apiEndpoint": "https://api.contentatscale.ai/api/detect",
-        "apiKeyRequired": true,
-        "configKey": "CONTENTSCALE_API_KEY",
-        "enabled": true,
-        "weight": 0.25
-      }
-    ]
+  "verification": {
+    "local": {
+      "tool": "scripts/verify_paper.py",
+      "description": "Measured locally, no API needed. Replaces hard-coded report numbers.",
+      "fleschMin": 20,
+      "fleschMaxWarn": 60,
+      "abstractWords": [100, 250],
+      "minCitations": 10,
+      "styleMatchMinPct": 70,
+      "hardGate": true
+    },
+    "aiDetection": {
+      "optional": true,
+      "threshold": 15,
+      "thresholdUnits": "percentage",
+      "description": "OPTIONAL. Runs only if keys configured. Goal is authentic voice, not defeating detectors.",
+      "hardGate": false,
+      "tools": [
+        {"name": "Originality.ai", "configKey": "ORIGINALITY_API_KEY", "enabled": false},
+        {"name": "GPTZero", "configKey": "GPTZERO_API_KEY", "enabled": false}
+      ]
+    }
   },
   "sources": {
     "minimumSources": 10,
@@ -78,6 +61,13 @@
         "enabled": true
       }
     ]
+  },
+  "paperFormat": {
+    "default": "IEEE",
+    "options": ["IEEE", "ACM"],
+    "selectedInPhase": 3,
+    "exportSupport": {"IEEE": "scripts/to_ieee_docx.py", "ACM": "markdown-only"},
+    "specs": {"IEEE": "references/ieee_formatting_specs.md", "ACM": "references/acm_formatting_specs.md"}
   },
   "ieeeStandards": {
     "conferenceFormat": {
@@ -180,10 +170,9 @@
     "workflowPath": "./skills/writing-ieee-research-papers/skill-workflows/"
   },
   "apiKeys": {
-    "ORIGINALITY_API_KEY": "CONFIGURE_ME",
-    "TURNITIN_API_KEY": "CONFIGURE_ME",
-    "GPTZERO_API_KEY": "CONFIGURE_ME",
-    "CONTENTSCALE_API_KEY": "CONFIGURE_ME"
+    "_comment": "OPTIONAL — leave blank to skip detection APIs. Local verification (verify_paper.py) needs no keys.",
+    "ORIGINALITY_API_KEY": "",
+    "GPTZERO_API_KEY": ""
   },
   "features": {
     "styleProfileAnalysis": {
@@ -195,8 +184,9 @@
       "searchEngines": ["Google Scholar", "IEEE Xplore", "arXiv"]
     },
     "aiDetectionTesting": {
-      "enabled": true,
-      "multipleTools": 4,
+      "enabled": false,
+      "optional": true,
+      "note": "Local verify_paper.py is the default gate; APIs optional",
       "thresholdPercentage": 15
     },
     "factCheckingVerification": {

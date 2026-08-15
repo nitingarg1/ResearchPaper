@@ -1,0 +1,41 @@
+Appendix A. Discrete-Event Simulation
+
+The analytical evaluation is supported by a discrete-event simulation implemented in Python using only the standard library. The simulation is deterministic given a fixed random seed, so all figures reported in Table II and in the sensitivity analysis (Appendix B) are fully reproducible. It instantiates the canonical payment state machine and three rail adapters (check, EFT/ACH, and digital), each with its own timeout probability, genuine-failure probability, and detection-latency distribution, and compares a baseline architecture (per-application integration, blind retry, post-hoc reconciliation) against the proposed architecture (central orchestration, enforced idempotency, saga-based compensation, automated reconciliation) under identical injected rail-failure rates. The complete simulation source code is available from the author on request and is provided as supplementary material.
+
+Appendix B. Full Sensitivity Analysis Tables
+
+All runs use N = 1,000,000 and seed = 42; only the swept parameter varies.
+
+Table B1. Duplicate payments vs retry budget r (idempotency coverage c = 0.98).
+
+r | Baseline duplicates | Proposed duplicates
+0 | 0 | 0
+1 | 10,018 | 202
+2 | 20,036 | 405
+3 | 30,054 | 593
+4 | 40,072 | 786
+5 | 50,090 | 978
+
+Baseline duplicates grow linearly with r, confirming the closed-form N times E_dup_naive scaling. Proposed duplicates grow only marginally because they are bounded by the coverage gap (1 - c), not by traffic or retries.
+
+Table B2. Proposed duplicates vs end-to-end idempotency coverage c (retry budget r = 2).
+
+c | Proposed duplicates
+0.90 | 2,016
+0.95 | 1,009
+0.98 | 405
+0.99 | 200
+0.999 | 22
+1.000 | 0
+
+Proposed duplicates fall linearly with the coverage gap (1 - c) toward zero, numerically confirming that E_dup_idem is approximately (1 - c) times E_dup_naive.
+
+Appendix C. Full Derivation of the Duplicate-Payment Risk Model
+
+Setup. A single disbursement is submitted to a provider. Let p be the probability that a submitted request times out before its response reaches the caller, so the provider may have accepted (and executed) the payment while the caller cannot confirm it. The caller runs a naive retry policy, resubmitting whenever confirmation is not received, up to r attempts.
+
+Assumptions. (A1) A timeout is independent of whether the provider accepted the payment, and successive attempts time out independently with the same probability p (worst-case, memoryless). (A2) Under the naive policy the provider has no server-side deduplication, so each blind resubmission of an already-accepted payment produces exactly one duplicate execution. (A3) p is small (p much less than 1), consistent with published timeout and return behavior.
+
+Derivation. The k-th retry is issued only if all k prior attempts failed to return confirmation, an event of probability p raised to the power k under (A1). Each such retry against an already-accepted payment yields one duplicate execution under (A2). Summing over the retry budget gives E_dup_naive = p + p^2 + ... + p^r = p (1 - p^r) / (1 - p). For small p (A3) this is dominated by the first term, so E_dup_naive is approximately p, and it increases monotonically (and concavely, via 1 - p^r) in r. Over monthly volume N the expected duplicate count is approximately N times E_dup_naive, i.e. linear in N.
+
+Idempotency. With enforced idempotency, a resubmission carrying the same key does not create a second execution; the provider returns the original result. Let c be end-to-end idempotency coverage (the probability the key is honored across API, provider, and ledger for a given rail). Then E_dup_idem is approximately (1 - c) times E_dup_naive, so E_dup_idem approaches 0 as c approaches 1. Duplicate risk under naive retry scales with volume, timeout probability, and retry budget; under enforced idempotency it is bounded by the integration coverage gap (1 - c), independent of traffic volume. Appendix B validates both relationships numerically.

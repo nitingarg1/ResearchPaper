@@ -1,0 +1,12 @@
+{"model": "default", "family": "parse_int", "sample": 1, "arm": "A0", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762477}
+{"model": "default", "family": "parse_int", "sample": 1, "arm": "A2", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762493}
+{"model": "default", "family": "parse_int", "sample": 1, "arm": "A1", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762511}
+{"model": "default", "family": "parse_int", "sample": 2, "arm": "A0", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762523}
+{"model": "default", "family": "parse_int", "sample": 2, "arm": "A2", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762537}
+{"model": "default", "family": "parse_int", "sample": 2, "arm": "A1", "criteria": 2, "met": 2, "checks": ["empty_input", "error_handling"], "detail": {"empty_input": true, "error_handling": true}, "ts": 1782762554}
+{"model": "default", "family": "divide", "sample": 1, "arm": "A0", "criteria": 2, "met": 0, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": false, "error_handling": false}, "ts": 1782762563}
+{"model": "default", "family": "divide", "sample": 1, "arm": "A2", "criteria": 2, "met": 2, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": true, "error_handling": true}, "ts": 1782762580}
+{"model": "default", "family": "divide", "sample": 1, "arm": "A1", "criteria": 2, "met": 2, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": true, "error_handling": true}, "ts": 1782762598}
+{"model": "default", "family": "divide", "sample": 2, "arm": "A0", "criteria": 2, "met": 2, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": true, "error_handling": true}, "ts": 1782762607}
+{"model": "default", "family": "divide", "sample": 2, "arm": "A2", "criteria": 2, "met": 2, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": true, "error_handling": true}, "ts": 1782762624}
+{"model": "default", "family": "divide", "sample": 2, "arm": "A1", "criteria": 2, "met": 2, "checks": ["zero_guard", "error_handling"], "detail": {"zero_guard": true, "error_handling": true}, "ts": 1782762639}

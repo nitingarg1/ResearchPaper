@@ -1,0 +1,129 @@
+=================================================================
+CUREUS REFERENCE VERIFICATION CHECKLIST
+=================================================================
+HOW TO USE:
+1. Paste CUREUS_5_References.txt into Cureus "Convert references" tool.
+2. Cureus reformats IEEE -> AMA style and assigns its own numbers.
+3. Compare each converted entry against the "SHOULD BECOME" target below.
+4. Fix any field the converter got wrong (common: author order, DOI, year).
+
+KEY FORMAT DIFFERENCES (IEEE -> Cureus AMA):
+  - Authors: "L. Trestioreanu" -> "Trestioreanu L" (surname first, no periods)
+  - >7 authors: list first 3 then "et al."
+  - Author list ends with a COLON ( : ) before the title
+  - Title: sentence case, NO quotation marks, ends with period
+  - DOI: bare "10.xxxx" with NO "doi:" prefix and NO trailing period
+  - Websites/online: must include "Accessed: <Month DD, YYYY>:" before URL
+=================================================================
+
+
+[1] IEEE CNS conference paper - Trestioreanu et al. (PUBLISHED, not preprint)
+SHOULD BECOME (approx):
+Trestioreanu L, Nita-Rotaru C, Malhotra A, State R: SPON: enabling resilient inter-ledgers payments with an intrusion-tolerant overlay. Proc IEEE Conf Commun Netw Secur (CNS). 2021. 1-9. 10.1109/CNS53000.2021.9705048
+CHECK: 4 authors | colon before title | bare DOI | published venue (IEEE CNS 2021), NOT arXiv
+NOTE: editor query #12 - published article. DOI verified via Crossref = ...9705048 (title uses "Inter-Ledgers", plural).
+
+
+[2] Treasury website
+SHOULD BECOME (approx):
+US Department of the Treasury: Treasury announces federal government will phase out paper checks. (2025). Accessed: <add today's date>: https://home.treasury.gov/news/press-releases/sb0223
+CHECK: needs "Accessed: <date>" added | URL at end | no DOI
+
+
+[3] White House website
+SHOULD BECOME (approx):
+The White House: Fact sheet: modernizing payments to and from America's bank account. (2025). Accessed: <add today's date>: https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-modernizes-payments-to-and-from-americas-bank-account/
+CHECK: needs "Accessed: <date>" | long URL intact
+
+
+[4] IMF working paper
+SHOULD BECOME (approx):
+Khiaonarong T, Leinonen H, Rizaldy R: Operational resilience in digital payments: experiences and issues. IMF Working Paper No. 2021/288. 2021. 10.5089/9781616355913.001
+CHECK: 3 authors | bare DOI | sentence-case title
+NOTE: title CORRECTED to "Resilience" (was "Durability") - Cureus rejects it
+      otherwise because the DOI's official title is "Resilience". This must
+      stay as "Resilience" or Cureus will remove the reference.
+
+
+[5] BIS / CPMI report (no DOI -> URL)
+SHOULD BECOME (approx):
+Committee on Payments and Market Infrastructures: Fast payments - enhancing the speed and availability of retail payments. CPMI Report No. 154. (2016). Accessed: <add today's date>: https://www.bis.org/cpmi/publ/d154.htm
+CHECK: needs "Accessed: <date>" | URL (no DOI exists)
+
+
+[6] Federal Reserve website
+SHOULD BECOME (approx):
+Federal Reserve Financial Services: FedACH processing schedule. (2022). Accessed: <add today's date>: https://www.frbservices.org/resources/resource-centers/same-day-ach/fedach-processing-schedule.html
+CHECK: needs "Accessed: <date>" | URL
+
+
+[7] arXiv paper - Porcelli (PREPRINT - must carry [PREPRINT] tag)
+SHOULD BECOME (approx):
+Porcelli L: A feature engineering approach for business impact-oriented failure detection in distributed instant payment systems [PREPRINT]. arXiv. 2025. 10.48550/arXiv.2510.21710
+CHECK: 1 author | bare DOI | sentence-case title | "[PREPRINT]" AFTER title per journal guide
+NOTE: editor query #13 - the word [PREPRINT] must appear after the article title.
+
+
+[8] Nacha website
+SHOULD BECOME (approx):
+Nacha: Return reason code guide. (2026). Accessed: <add today's date>: https://www.nacha.org/products/return-reason-code-guide
+CHECK: needs "Accessed: <date>" | URL
+
+
+[9] Nacha website
+SHOULD BECOME (approx):
+Nacha: ISO 20022 guide to mapping U.S. ACH return information. (2023). Accessed: <add today's date>: https://www.nacha.org/content/iso-20022-ach-mapping-guide
+CHECK: needs "Accessed: <date>" | URL
+
+
+[10] ACM POPL paper - Ramalingam & Vaswani
+SHOULD BECOME (approx):
+Ramalingam G, Vaswani K: Fault tolerance via idempotence. Proc 40th Annu ACM SIGPLAN-SIGACT Symp Princ Program Lang (POPL). 2013. 10.1145/2429069.2429100
+CHECK: 2 authors | bare DOI | "Microsoft Research" may be replaced by venue
+
+
+[11] ACM Queue article - Helland
+SHOULD BECOME (approx):
+Helland P: Life beyond distributed transactions: an apostate's opinion. ACM Queue. 2016. 14(5):69-98. 10.1145/3012426.3025012
+CHECK: 1 author | journal vol(issue):pages | bare DOI | venue/DOI verified via Crossref (ACM Queue 2016 republication of the CIDR 2007 paper)
+
+
+[12] Book - Hohpe & Woolf (no DOI -> URL/ISBN)
+SHOULD BECOME (approx):
+Hohpe G, Woolf B: Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions. Addison-Wesley, Boston, MA; 2003.
+CHECK: BOOK = Title Case (not sentence case) | Publisher, Location; Year | ISBN/URL optional
+
+
+[13] Book - Kleppmann (no DOI -> URL)
+SHOULD BECOME (approx):
+Kleppmann M: Designing Data-Intensive Applications. O'Reilly Media, Sebastopol, CA; 2017.
+CHECK: BOOK = Title Case | Publisher, Location; Year
+
+
+[14] VLDB Journal article - Yao et al. (PUBLISHED, not preprint)
+SHOULD BECOME (approx):
+Yao C, Zhang M, Lin Q, Ooi BC, Xu J: Scaling distributed transaction processing and recovery based on dependency logging. VLDB J. 2018. 27(3):347-368. 10.1007/s00778-018-0500-2
+CHECK: 5 authors all listed | journal + vol(issue):pages | bare DOI | published (The VLDB Journal 2018), NOT arXiv
+NOTE: editor query #12 - published article. Venue + DOI verified via Crossref = The VLDB Journal 27(3):347-368, 10.1007/s00778-018-0500-2.
+
+
+[15] ACM SIGMOD paper - Garcia-Molina & Salem
+SHOULD BECOME (approx):
+Garcia-Molina H, Salem K: Sagas. Proc ACM SIGMOD Int Conf Manag Data. 1987. 249-259. 10.1145/38713.38742
+CHECK: 2 authors | pages | bare DOI
+
+
+[16] Book - Gray & Reuter (no DOI -> URL/ISBN)
+SHOULD BECOME (approx):
+Gray J, Reuter A: Transaction Processing: Concepts and Techniques. Morgan Kaufmann, San Francisco, CA; 1993.
+CHECK: BOOK = Title Case | Publisher, Location; Year
+
+=================================================================
+AFTER CONVERSION, CONFIRM:
+  [ ] Exactly 16 references exist
+  [ ] Each [n] in your body text has a matching reference
+  [ ] No "doi:" prefixes remain (should be bare DOI numbers)
+  [ ] Websites (2,3,5,6,8,9) all have "Accessed: <date>:"
+  [ ] Books (12,13,16) are in Title Case
+  [ ] No square brackets [ ] left in the reference text
+=================================================================

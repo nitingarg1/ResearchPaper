@@ -1,0 +1,17 @@
+{
+  "cases": 50,
+  "held_out_criteria_total": 100,
+  "A0_adherence_pct": 47.0,
+  "A1_adherence_pct": 97.0,
+  "abs_improvement_pts": 50.0,
+  "paired_wins_A1": 30,
+  "losses_A1": 1,
+  "ties": 19,
+  "sign_test_p": 0.0,
+  "sensitivity_benefit_ratio": {
+    "w_prod=10": 4.54,
+    "w_prod=25": 7.98,
+    "w_prod=50": 10.92,
+    "w_prod=100": 13.47
+  }
+}

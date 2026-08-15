@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant H as Human Reviewer
+    participant B as Baseline<br/>(Spec + HLD + LLD)
+    participant M as LLM Generator
+    participant D as Drift Check
+
+    H->>B: review and approve baseline
+    B->>M: provide approved documents
+    M->>D: submit generated code
+    D->>B: compare code against baseline
+    alt drift detected
+        D->>H: flag divergence
+        H->>H: decide what is correct
+        alt code is wrong
+            H->>M: correct the code
+            M->>D: resubmit
+        else design is wrong
+            H->>B: update documents, re-approve
+        end
+    else no drift
+        D-->>H: code aligned, ready to check in
+    end

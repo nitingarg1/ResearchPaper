@@ -1,0 +1,2 @@
+class BankingError(Exception):
+    pass

@@ -1,0 +1,46 @@
+=================================================================
+NON-DOI REFERENCES — VERIFY EACH IS PRESENT IN CUREUS
+=================================================================
+These 9 references have NO DOI, so Cureus's "Convert references"
+tool is most likely to drop or mangle them (this is what happened
+to [16]). Check each one exists in your Cureus list and matches.
+If missing/wrong, use "Add reference" and enter the AMA version below.
+
+For WEBSITES, Cureus needs an access date. Replace <DATE> with the
+date you accessed it, e.g. "December 22, 2026".
+=================================================================
+
+[2] Treasury (WEBSITE)
+US Department of the Treasury: Treasury announces federal government will phase out paper checks. (2025). Accessed: <DATE>: https://home.treasury.gov/news/press-releases/sb0223
+
+[3] White House (WEBSITE)
+The White House: Fact sheet: modernizing payments to and from America's bank account. (2025). Accessed: <DATE>: https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-modernizes-payments-to-and-from-americas-bank-account/
+
+[5] BIS / CPMI report (WEBSITE)
+Committee on Payments and Market Infrastructures: Fast payments - enhancing the speed and availability of retail payments. CPMI Report No. 154. (2016). Accessed: <DATE>: https://www.bis.org/cpmi/publ/d154.htm
+
+[6] Federal Reserve (WEBSITE)
+Federal Reserve Financial Services: FedACH processing schedule. (2022). Accessed: <DATE>: https://www.frbservices.org/resources/resource-centers/same-day-ach/fedach-processing-schedule.html
+
+[8] Nacha (WEBSITE)
+Nacha: Return reason code guide. (2026). Accessed: <DATE>: https://www.nacha.org/products/return-reason-code-guide
+
+[9] Nacha (WEBSITE)
+Nacha: ISO 20022 guide to mapping U.S. ACH return information. (2023). Accessed: <DATE>: https://www.nacha.org/content/iso-20022-ach-mapping-guide
+
+[12] Hohpe & Woolf (BOOK)
+Hohpe G, Woolf B: Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions. Addison-Wesley, Boston, MA; 2003.
+
+[13] Kleppmann (BOOK)
+Kleppmann M: Designing Data-Intensive Applications. O'Reilly Media, Sebastopol, CA; 2017.
+
+[16] Gray & Reuter (BOOK)  <-- THIS IS THE ONE CURRENTLY MISSING
+Gray J, Reuter A: Transaction Processing: Concepts and Techniques. Morgan Kaufmann, San Francisco, CA; 1993.
+
+=================================================================
+AFTER ADDING, CONFIRM:
+  [ ] Exactly 16 references in Cureus (count them)
+  [ ] Reference 16 = Gray & Reuter book, present and last
+  [ ] Each [n] in body (1-16) has a matching reference
+  [ ] Websites have "Accessed: <date>:" before the URL
+=================================================================

@@ -1,0 +1,19 @@
+mimo-v2.5-free A0 s0: 25/26 (0.96) 188.8s
+mimo-v2.5-free A0 s1: 20/26 (0.77) 132.7s
+mimo-v2.5-free A0 s2: 0/26 (0.00) 35.8s
+mimo-v2.5-free A0 s3: 25/26 (0.96) 184.6s
+mimo-v2.5-free A0 s4: 25/26 (0.96) 101.8s
+mimo-v2.5-free A0 s5: 25/26 (0.96) 129.3s
+mimo-v2.5-free A_twopass s0: 26/26 (1.00) 635.7s
+mimo-v2.5-free A_twopass s1: 25/26 (0.96) 609.8s
+mimo-v2.5-free A_twopass s2: 25/26 (0.96) 440.9s
+mimo-v2.5-free A_twopass s3: 0/26 (0.00) 135.8s
+mimo-v2.5-free A_twopass s4: 25/26 (0.96) 279.0s
+mimo-v2.5-free A_twopass s5: 25/26 (0.96) 224.2s
+mimo-v2.5-free A1_staged s0: 0/26 (0.00) 189.2s
+mimo-v2.5-free A1_staged s1: 0/26 (0.00) 136.8s
+mimo-v2.5-free A1_staged s2: 26/26 (1.00) 266.1s
+mimo-v2.5-free A1_staged s3: 26/26 (1.00) 314.0s
+mimo-v2.5-free A1_staged s4: 0/26 (0.00) 138.1s
+mimo-v2.5-free A1_staged s5: 0/26 (0.00) 698.1s
+wrote /Users/nitingarg/Personal/ResearchPapers/Mine/Governance-Paper/experiment-v10-twopass-control/runs/mimo-v2.5-free.jsonl

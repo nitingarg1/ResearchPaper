@@ -1,0 +1,7 @@
+defect_id,description,severity,A0_caught_stage,A1_caught_stage
+D1,duplicate-payment ambiguity (double apply),high,prod,spec
+D2,missing audit field,high,review,spec
+D3,idempotency not implemented,high,review,drift
+D4,weak policy validation,med,prod,spec
+D5,no rejection path for invalid policy,med,review,spec
+D6,audit timestamp not UTC,low,prod,drift

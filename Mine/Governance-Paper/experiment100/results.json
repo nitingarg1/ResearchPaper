@@ -1,0 +1,9 @@
+{
+  "cases": 100,
+  "escape_cost_A0": 3367,
+  "escape_cost_A1": 100,
+  "benefit_ratio": 33.7,
+  "shift_left_pct_A1": 100.0,
+  "prod_escapes_A0": 33,
+  "prod_escapes_A1": 0
+}

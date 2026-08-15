@@ -1,6 +1,6 @@
 ---
 name: writing-ieee-research-papers
-description: Use when writing IEEE-standard research papers end-to-end—from topic conception through publication-ready output. Provides three workflow options (guided, batch, modular), preserves your authentic writing voice to avoid AI detection, and includes mandatory verification (AI detection < 15%, fact-checked claims).
+description: Use when writing IEEE or ACM research papers end-to-end—from topic conception through publication-ready output. Three workflows (guided, batch, modular), preserves your authentic writing voice via measured style profiles, and includes real local verification (Flesch, sentence variance, AI-tell + citation counts via scripts/verify_paper.py) plus IEEE two-column .docx export.
 ---
 
 # Writing IEEE Research Papers
@@ -45,7 +45,7 @@ This skill guides you through creating publication-quality IEEE-standard researc
 - Phase 3: Choose auto-discovery or manual source provision
 - Phase 4: Approve plan before writing begins (HARD GATE)
 - Phase 5: Confirm "execute" before paper generation starts (HARD GATE)
-- Phase 6: Verification must pass (AI < 15%, all claims verified) (MANDATORY)
+- Phase 6: Verification must pass (measured metrics: abstract, citations, style-match) (MANDATORY)
 
 ## Core Principles
 
@@ -86,24 +86,24 @@ The skill operates through 6 sequential phases:
 - Modular: module-by-module as requested
 
 **Phase 6: Verification** (30-60 min) - MANDATORY
-- Check AI detection (must be < 15%)
+- Run `scripts/verify_paper.py` for measured metrics (Flesch, citations, style-match)
 - Fact-check all claims (verify sources)
 - Audit all citations (IEEE format)
-- Generate verification report
-- Paper must pass ALL checks before completion
+- Optional AI-detection APIs if keys configured
+- Paper must pass local gates before completion
 
 For detailed workflow information, see: `skills/writing-ieee-research-papers/skill-workflows/`
 
 ## Common Questions
 
-**Q: How does the skill avoid AI detection?**
-A: It analyzes your existing papers to extract your natural writing patterns (vocabulary, sentence structures, argumentation style) and applies those patterns throughout the new paper. It uses varied sentence structures, human-like transitions, natural contradictions, and your authentic voice to stay below the 15% detection threshold.
+**Q: How does the skill preserve my authentic voice?**
+A: It MEASURES your existing papers with `scripts/extract_corpus.py` (avg sentence length, headings, vocabulary) and matches those numbers, not a guess. `scripts/verify_paper.py` then reports your draft's real Flesch score, sentence-length variance, AI-tell frequencies, and a style-match % vs. your corpus — so quality is measured, not asserted. Detection-tool APIs are optional, not the goal.
 
 **Q: Can I use this with sources I provide instead of auto-discovering?**
 A: Yes. Phase 3 lets you choose either auto-discovery via Google Scholar/arXiv or provide your own sources. The skill will work with either approach.
 
-**Q: What happens if AI detection is too high?**
-A: The verification phase (Phase 6) will flag it. You'll rewrite problem sections to increase authenticity, then re-check. The paper isn't marked complete until AI detection is confirmed < 15%.
+**Q: What happens if quality metrics fall short?**
+A: Phase 6 runs `scripts/verify_paper.py` and reports measured values. If the abstract is too short, citations < 10, or style-match < 70%, the gate flags it (non-zero exit). You revise and re-run. Optional detection APIs run only if you add keys.
 
 **Q: How do I know all my claims are verified?**
 A: Phase 6 includes complete fact-checking. Every factual statement is checked against sources. If a claim lacks citation or is inaccurate, the skill flags it and you fix it before approval.
@@ -117,16 +117,15 @@ A: The skill presents 3 options after you provide your topic:
 **Q: How long does this typically take?**
 A: Guided approach: 3-4 hours (with feedback loops). Batch: 1-2 hours. Modular: 2-3 hours (variable). Plus 30-60 minutes for verification phase.
 
-## Implementation Notes
+## Tooling (scripts/)
 
-For skill implementers: This skill requires integration with:
-- Document analysis tools (to extract style profiles from sample papers)
-- Paper discovery APIs (Google Scholar, arXiv)
-- AI detection services (Originality.ai, Turnitin, GPTZero, Content at Scale)
-- Fact-checking and citation verification system
-- IEEE template and formatting compliance checking
+Bundled, dependency-light Python (verified by `python scripts/smoke_test.py`):
+- `extract_corpus.py` — parse/anonymize your samples → measured style profile (Phase 3)
+- `verify_paper.py` — real Flesch, sentence variance, AI-tells, citation/abstract counts, style-match (Phase 6)
+- `to_ieee_docx.py` — finished paper → IEEE two-column .docx (Phase 5/6)
+- `smoke_test.py` — sanity checks; run anytime
 
-See implementation plan: `docs/superpowers/plans/2025-06-08-ieee-research-paper-skill-implementation.md`
+Specs in `references/` (`ieee_formatting_specs.md`, `acm_formatting_specs.md`, `writing_style_guide.md`). Detection-tool APIs are optional and config-gated; the default verification is local. The user provides research content — the skill structures, writes, and measures.
 
 ---
 

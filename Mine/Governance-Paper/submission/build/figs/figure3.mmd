@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Received
+    Received --> Validated: validate
+    Received --> Rejected: invalid policy
+    Validated --> Applied: apply
+    Validated --> Confirmed: duplicate request (idempotent, no double apply)
+    Applied --> Confirmed: emit payment-confirmed
+    Confirmed --> [*]
+    Rejected --> [*]

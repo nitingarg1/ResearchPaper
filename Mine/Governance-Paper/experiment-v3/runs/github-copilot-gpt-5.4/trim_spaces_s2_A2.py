@@ -1,0 +1,4 @@
+def remove_extra_spaces(text: str) -> str:
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return " ".join(text.split())

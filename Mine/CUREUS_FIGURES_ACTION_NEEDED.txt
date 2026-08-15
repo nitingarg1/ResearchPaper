@@ -1,0 +1,42 @@
+FIGURES — ACTION NEEDED (Editor point #10: figures are blurry)
+
+The editor flagged all figures as blurry. The current PNGs in CUREUS_Figures/
+are raster and likely below print resolution. To fix, re-export each figure at
+high resolution BEFORE re-uploading to Cureus.
+
+Requirements Cureus expects for clear figures:
+  - Minimum 300 DPI at the final printed size.
+  - For diagrams (architecture, state machine, sequence): export as VECTOR
+    (PDF or SVG) if the tool allows — vector never blurs at any zoom.
+  - If only PNG is possible, render at large canvas (e.g., 3000+ px wide) so
+    downscaling stays crisp; avoid screenshots of diagrams.
+  - Embed fonts; keep text large enough to read at column width.
+  - No JPEG for line art (JPEG adds fuzzy artifacts on lines/text).
+
+Figures to re-export (same titles/legends as in the manuscript):
+  Figure 1  CUREUS_Figures/Figure1_architecture.png
+            -> Resilient payment infrastructure architecture for high-scale
+               insurance platforms
+  Figure 2  CUREUS_Figures/Figure2_state_machine.png
+            -> Canonical payment state machine across check, EFT, and digital
+               payment journeys
+  Figure 3  CUREUS_Figures/Figure3_EFT_sequence.png
+            -> Sequence diagram for EFT-based insurance claim disbursement
+  Figure 4  CUREUS_Figures/Figure4_idempotent_retry.png
+            -> Idempotent retry flow for preventing duplicate insurance payments
+
+How to produce clear versions:
+  - If drawn in draw.io/Lucidchart/Visio/Mermaid: use File > Export > PDF or SVG
+    (not "PNG at screen size"). For PNG, set scale/zoom to 300–400% before export.
+  - If drawn in PowerPoint: right-click the diagram group > Save as Picture >
+    choose PNG, then in export options set a high DPI, OR save the slide as PDF.
+  - Verify: open the exported file and zoom to 400% — text and lines must stay
+    sharp with no pixelation.
+
+Then in Cureus: replace each figure file in its media box with the new high-res
+export and paste the same figure title/legend shown above.
+
+NOTE: I cannot re-render your original diagrams without the source files
+(draw.io/PPT/etc.). If you share the source, I can regenerate crisp exports.
+If you only have the PNGs, they must be recreated from source — upscaling a
+blurry PNG will not satisfy the editor.

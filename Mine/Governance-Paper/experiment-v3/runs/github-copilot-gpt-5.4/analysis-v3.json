@@ -1,0 +1,125 @@
+{
+  "dir": "/Users/nitingarg/Personal/ResearchPapers/Mine/Governance-Paper/experiment-v3/runs/github-copilot-gpt-5.4",
+  "n_families": 10,
+  "samples_per_cell": 5,
+  "arms": [
+    "A0",
+    "A2",
+    "A1"
+  ],
+  "per_arm_adherence": {
+    "A0": {
+      "adherence_pct": 47.0,
+      "family_mean_pct": 47.0,
+      "ci95": [
+        20.0,
+        73.0
+      ]
+    },
+    "A2": {
+      "adherence_pct": 99.0,
+      "family_mean_pct": 99.0,
+      "ci95": [
+        97.0,
+        100.0
+      ]
+    },
+    "A1": {
+      "adherence_pct": 100.0,
+      "family_mean_pct": 100.0,
+      "ci95": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "family_level_table": {
+    "divide": {
+      "A0": 80.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "get_item": {
+      "A0": 0.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "json_load": {
+      "A0": 0.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "list_avg": {
+      "A0": 0.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "parse_int": {
+      "A0": 90.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "password_check": {
+      "A0": 100.0,
+      "A2": 90.0,
+      "A1": 100.0
+    },
+    "read_file": {
+      "A0": 50.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "sqrt": {
+      "A0": 100.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "trim_spaces": {
+      "A0": 0.0,
+      "A2": 100.0,
+      "A1": 100.0
+    },
+    "url_fetch": {
+      "A0": 50.0,
+      "A2": 100.0,
+      "A1": 100.0
+    }
+  },
+  "paired_family_tests": {
+    "A1_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 0.0,
+      "p": 0.010613156038105713
+    },
+    "A2_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 1.5,
+      "p": 0.01192100149691403
+    },
+    "A1_vs_A2": {
+      "test": "wilcoxon",
+      "stat": 0.0,
+      "p": 0.31731050786291415
+    }
+  },
+  "mixed_effects": {
+    "A1_vs_A0": {
+      "method": "GEE(exchangeable, cluster=family)",
+      "coef_is_b": 35.657879353107774,
+      "p": 0.0,
+      "or": 3062106133703745.5
+    },
+    "A1_vs_A2": {
+      "method": "GEE(exchangeable, cluster=family)",
+      "coef_is_b": 22.97096310396527,
+      "p": 1.0475405276789353e-114,
+      "or": 9465913249.569965
+    }
+  },
+  "interpretation": {
+    "spec_beats_cot": true,
+    "spec_minus_cot_pts": 1.0,
+    "cot_minus_direct_pts": 52.0,
+    "decisive_contrast": "A1_vs_A2"
+  }
+}

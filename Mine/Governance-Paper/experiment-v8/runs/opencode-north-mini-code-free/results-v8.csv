@@ -1,0 +1,13 @@
+model,task,sample,arm,phase,constraints,met,load_ok,err_rate_pct,turns,time_s,n_files,spec_present
+opencode-north-mini-code-free,payroll_pipeline,1,A_vibe,initial,26,24,1,7.7,5,1680.4,8,
+opencode-north-mini-code-free,payroll_pipeline,1,A_vibe,after_update,26,24,1,7.7,1,87.2,8,
+opencode-north-mini-code-free,payroll_pipeline,1,A_spec,initial,26,24,1,7.7,2,1200.1,7,1
+opencode-north-mini-code-free,payroll_pipeline,1,A_spec,after_update,26,26,1,0.0,1,200.4,7,1
+opencode-north-mini-code-free,payroll_pipeline,2,A_vibe,initial,26,25,1,3.8,5,1647.2,6,
+opencode-north-mini-code-free,payroll_pipeline,2,A_vibe,after_update,26,25,1,3.8,1,600.0,6,
+opencode-north-mini-code-free,payroll_pipeline,2,A_spec,initial,26,0,0,100.0,2,1200.0,0,0
+opencode-north-mini-code-free,payroll_pipeline,2,A_spec,after_update,26,0,0,100.0,1,600.0,0,0
+opencode-north-mini-code-free,payroll_pipeline,3,A_vibe,initial,26,0,0,100.0,5,3000.1,0,
+opencode-north-mini-code-free,payroll_pipeline,3,A_vibe,after_update,26,0,0,100.0,1,600.0,0,
+opencode-north-mini-code-free,payroll_pipeline,3,A_spec,initial,26,0,0,100.0,2,1200.0,0,0
+opencode-north-mini-code-free,payroll_pipeline,3,A_spec,after_update,26,0,0,100.0,1,600.0,0,0

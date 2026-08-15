@@ -1,0 +1,13 @@
+model,family,sample,arm,criteria,met
+default,parse_int,1,A0,2,2
+default,parse_int,1,A2,2,2
+default,parse_int,1,A1,2,2
+default,parse_int,2,A0,2,2
+default,parse_int,2,A2,2,2
+default,parse_int,2,A1,2,2
+default,divide,1,A0,2,0
+default,divide,1,A2,2,2
+default,divide,1,A1,2,2
+default,divide,2,A0,2,2
+default,divide,2,A2,2,2
+default,divide,2,A1,2,2

@@ -1,0 +1,100 @@
+{"case": 1, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714360}
+{"case": 2, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714405}
+{"case": 3, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714450}
+{"case": 4, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714483}
+{"case": 5, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714530}
+{"case": 6, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714568}
+{"case": 7, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714605}
+{"case": 8, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714655}
+{"case": 9, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714723}
+{"case": 10, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782714792}
+{"case": 11, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714891}
+{"case": 12, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782714970}
+{"case": 13, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715007}
+{"case": 14, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782715076}
+{"case": 15, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715160}
+{"case": 16, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782715203}
+{"case": 17, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715293}
+{"case": 18, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715349}
+{"case": 19, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715461}
+{"case": 20, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715514}
+{"case": 21, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782715577}
+{"case": 22, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782715717}
+{"case": 23, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715782}
+{"case": 24, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782715857}
+{"case": 25, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782715933}
+{"case": 26, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782716028}
+{"case": 27, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716131}
+{"case": 28, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716195}
+{"case": 29, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716302}
+{"case": 30, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716379}
+{"case": 31, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782716463}
+{"case": 32, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782716536}
+{"case": 33, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716596}
+{"case": 34, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782716670}
+{"case": 35, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716779}
+{"case": 36, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782716865}
+{"case": 37, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782716930}
+{"case": 38, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717086}
+{"case": 39, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717188}
+{"case": 40, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717284}
+{"case": 41, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782717427}
+{"case": 42, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782717516}
+{"case": 43, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717597}
+{"case": 44, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782717678}
+{"case": 45, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717801}
+{"case": 46, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782717868}
+{"case": 47, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782717961}
+{"case": 48, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718034}
+{"case": 49, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718137}
+{"case": 50, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718206}
+{"case": 51, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782718283}
+{"case": 52, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782718393}
+{"case": 53, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718457}
+{"case": 54, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782718569}
+{"case": 55, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718679}
+{"case": 56, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718751}
+{"case": 57, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718875}
+{"case": 58, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782718927}
+{"case": 59, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719066}
+{"case": 60, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719174}
+{"case": 61, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782719264}
+{"case": 62, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782719361}
+{"case": 63, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719456}
+{"case": 64, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782719510}
+{"case": 65, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719635}
+{"case": 66, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719720}
+{"case": 67, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719821}
+{"case": 68, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782719882}
+{"case": 69, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720062}
+{"case": 70, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720187}
+{"case": 71, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782720286}
+{"case": 72, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782720373}
+{"case": 73, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720458}
+{"case": 74, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782720538}
+{"case": 75, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720664}
+{"case": 76, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720743}
+{"case": 77, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720842}
+{"case": 78, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782720928}
+{"case": 79, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721075}
+{"case": 80, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721212}
+{"case": 81, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782721315}
+{"case": 82, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721416}
+{"case": 83, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721501}
+{"case": 84, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782721569}
+{"case": 85, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721750}
+{"case": 86, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721855}
+{"case": 87, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782721952}
+{"case": 88, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722016}
+{"case": 89, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722157}
+{"case": 90, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722216}
+{"case": 91, "family": "crud_api", "constraint": "MUST validate input is non-null and return 404 if id missing.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782722330}
+{"case": 92, "family": "file_upload", "constraint": "MUST reject files >5MB and sanitize the filename.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722480}
+{"case": 93, "family": "jwt_auth", "constraint": "MUST check expiry and verify signature, not just decode.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722564}
+{"case": 94, "family": "cache", "constraint": "MUST support TTL expiry on entries.", "a0_meets": false, "a1_meets": true, "a0_stage": "prod", "a1_stage": "spec", "ts": 1782722668}
+{"case": 95, "family": "rate_limiter", "constraint": "MUST be thread-safe and bound memory.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722779}
+{"case": 96, "family": "csv_parser", "constraint": "MUST handle malformed rows without crashing.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722862}
+{"case": 97, "family": "retry", "constraint": "MUST cap retries and use backoff.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722923}
+{"case": 98, "family": "pagination", "constraint": "MUST guard against negative/zero page size.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782722973}
+{"case": 99, "family": "config_loader", "constraint": "MUST fail loud on missing required keys.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782723101}
+{"case": 100, "family": "email_validate", "constraint": "MUST reject empty and missing-@ inputs.", "a0_meets": true, "a1_meets": true, "a0_stage": "spec", "a1_stage": "spec", "ts": 1782723207}

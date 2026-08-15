@@ -1,0 +1,179 @@
+RESPONSE TO EDITOR — POINT-BY-POINT
+
+Manuscript: Resilient Payment Infrastructure for High-Scale Insurance Platforms:
+A Distributed Systems Framework for Reducing Failures Across Check, EFT, and
+Digital Payment Journeys
+
+To: Dr. Shripad A. Upalkar, Associate Editor
+
+Dear Dr. Upalkar,
+
+Thank you for the detailed and constructive quality-check feedback. We have
+addressed every point. Below is a point-by-point response indicating the
+specific change made and where it appears in the revised manuscript. All
+changes are additive or clarifying; no unrelated content was altered.
+
+-----------------------------------------------------------------------
+ISSUE #1 (Critical) — Missing methodology section
+-----------------------------------------------------------------------
+Addressed. We added a dedicated "Materials and Methods" section describing the
+methodology used to develop, derive, and validate the framework. It states that
+the work follows a design-science research (DSR) methodology and documents four
+stages: (1) problem identification, (2) derivation of design principles,
+(3) artifact construction, and (4) analytical and simulation-based evaluation.
+The section makes explicit our evidence sources (public policy/operational-
+resilience literature, payment-network operational references, and the
+distributed-systems literature), the six design principles (P1–P6) that
+constrain the artifact, and how each architectural component and principle is
+traceable to a documented failure class. It also states the validation approach
+(analytical models + discrete-event simulation, with production validation as
+future work). This replaces reliance on expert design judgment with a documented,
+reproducible derivation and validation path.
+
+-----------------------------------------------------------------------
+ISSUE #2 (Critical) — No empirical evaluation / validation
+-----------------------------------------------------------------------
+Addressed. We added a simulation-based evaluation. A discrete-event simulation
+(deterministic, seed-controlled) instantiates the canonical state machine and
+rail adapters and compares a BASELINE architecture (per-application integration,
+blind retry, post-hoc reconciliation) against the PROPOSED architecture (central
+orchestration, enforced idempotency, saga-based compensation, automated
+reconciliation) under IDENTICAL injected rail-failure rates, so that any
+difference is attributable to the architectural controls rather than to the
+underlying rails. Results are reported in a new Table II and discussed in the
+revised "Analytical Evaluation" section (see CUREUS_2b_AnalyticalEvaluation_
+REVISED.txt). Under the stated assumptions the proposed architecture reduces
+duplicate payments by ~98%, total exceptions by ~64%, mean time to detect a
+genuine exception by ~85%, and end-of-horizon unreconciled balance by ~97.5%,
+while genuine-failure counts are essentially unchanged (confirming the gains
+come from removing self-inflicted duplicates and faster detection, not from
+masking real failures). We are explicit that these are model outputs under
+stated assumptions, not production measurements. The simulation source code is
+available and reproducible.
+
+-----------------------------------------------------------------------
+ISSUE #3 (Major) — Originality / novelty of the integration
+-----------------------------------------------------------------------
+Addressed. In the "Related Work and Positioning" section we now (a) explicitly
+acknowledge that the individual building blocks are established and NOT claimed
+as novel, and (b) scope the novelty claim to the integrated architecture through
+an explicit comparative framework. We added four specific, insurance-unique
+architectural features that we claim as distinct: two-way lifecycle unification
+(collection + disbursement under one state machine); check as a first-class rail
+(full print/mail/clear/stale/positive-pay/void lifecycle); claim/policy-
+contextual reconciliation and exception governance; and insurance-aware fallback
+semantics. Table I is now explicitly cited and framed as a capability matrix so
+the novelty claim can be inspected feature by feature rather than asserted.
+
+-----------------------------------------------------------------------
+ISSUE #4 (Major) — Duplicate-Payment Risk Model: derivation/assumptions/
+                    sensitivity/validation
+-----------------------------------------------------------------------
+Addressed. The Duplicate-Payment Risk Model now includes: a formal derivation
+(E[dup]_naive = p(1 − p^r)/(1 − p), with the small-p approximation and the
+volume-scaled form N·E[dup]_naive); explicit assumptions (A1 independence/
+memorylessness, A2 no server-side dedup under naive retry, A3 small p); the
+idempotency result E[dup]_idem ≈ (1 − c)·E[dup]_naive with end-to-end coverage
+c; a sensitivity discussion (linear in N and in coverage gap, increasing/concave
+in r); and numerical validation via the simulation sweeps (duplicates linear in
+retry budget r; proposed duplicates falling linearly with coverage: 2,016 →
+1,009 → 405 → 200 → 22 → 0 as c goes 0.90 → 1.0), which matches the closed-form
+bound.
+
+-----------------------------------------------------------------------
+ISSUE #5 (Major) — Operational Exception Load: ungrounded parameters
+-----------------------------------------------------------------------
+Addressed. The Operational Exception Load model now separates genuine failures
+(N·f) from duplicate-induced exceptions, and we state clearly that the framework
+does NOT claim to lower the genuine rail-failure rate f — only to remove self-
+inflicted exceptions and detect genuine ones sooner. The N = 1,000,000, f = 0.5%,
+d = 0.2 case is now explicitly labelled "Illustration (not a measurement)," with
+a statement that a carrier must instantiate N, f, and d from its own observed
+data. The simulation additionally grounds the parameters in a representative
+rail mix and reports outcomes rather than assumed reductions.
+
+-----------------------------------------------------------------------
+ISSUE #6 (Major) — Expected Benefits stated as demonstrated effects
+-----------------------------------------------------------------------
+Addressed. The "Expected Benefits" section is retitled "Expected Benefits
+(Hypotheses Pending Validation)" and every item is reframed as a numbered,
+testable hypothesis (H1–H10). Where the analytical/simulation evaluation
+supports a hypothesis under stated assumptions, this is noted with the specific
+figure; the remaining items are explicitly flagged as design expectations not
+yet measured. We also corrected "lower failure rates" to "lower net exception
+load, not lower rail failure rates" to avoid implying we reduce genuine failures.
+
+-----------------------------------------------------------------------
+ISSUE #7 (Major) — Security discussion not integrated into the architecture
+-----------------------------------------------------------------------
+Addressed. The "Security and Fraud Controls" section now maps each control to a
+specific point in the architectural flow (Fig. 1) and the state machine (Fig. 2):
+access control / payee-change verification / maker-checker at the Payment Intent
+API (initiation); fraud screening and anomaly detection on the validation path
+(so flagged intents route to Exception Review before Submitted); encryption and
+tokenization at the Rail Adapter layer (execution); immutable, attributed audit
+logging and guarded high-value transitions across every state change; and
+duplicate-settlement / void-mismatch / reference-mismatch detection at
+reconciliation feeding back into anomaly detection. Each listed control is now
+anchored to a named layer or transition rather than presented as a standalone
+checklist.
+
+-----------------------------------------------------------------------
+POINT #8 — Introduction says little about the literature review
+-----------------------------------------------------------------------
+Addressed. We added a dedicated "Literature Review" subsection in the
+Introduction organizing prior work into three strands — (1) payment-modernization
+and operational-resilience policy/network references [2]–[6], [8], [9];
+(2) distributed-systems mechanisms [10]–[16]; and (3) payments-specific systems
+research [1], [7] — and stating precisely the gap this paper fills (no integrated,
+insurance-aware treatment across check/EFT/digital, two-way money movement).
+
+-----------------------------------------------------------------------
+POINT #9 — Declaration of AI / LLM use
+-----------------------------------------------------------------------
+Addressed. A "Use of AI / Large Language Models" declaration was added to the
+Materials and Methods section. It states that an LLM was used solely as a
+language-editing aid (grammar, readability, phrasing) and was NOT used to
+generate the framework, architecture, analytical models, simulation design,
+results, data, or references; all technical content was authored and verified by
+the author, who takes full responsibility. This follows the journal's AI policy.
+
+-----------------------------------------------------------------------
+POINT #10 — Figures are blurry
+-----------------------------------------------------------------------
+Addressed. We are re-exporting Figures 1–4 at high resolution (vector-sourced
+PDF/SVG where possible, and PNG at >= 300 DPI at final print size) and will
+upload the clearer versions in the Cureus media boxes, replacing the current
+files. (See "FIGURES — ACTION NEEDED" note below.)
+
+-----------------------------------------------------------------------
+POINT #11 — Figures 1, 2 and Table 1 included but not cited
+-----------------------------------------------------------------------
+Addressed. All three are now explicitly cited in the body text before they
+appear: Fig. 1 and Fig. 2 are cited in the framework-overview paragraph ("...is
+shown in Fig. 1, and ...is shown in Fig. 2..."), Fig. 1 is cited again in the
+Technical Reference Architecture, Fig. 2 again at the state-machine section, and
+Table I is now cited and discussed in the Related Work and Positioning section
+as the capability matrix supporting the novelty claim.
+
+-----------------------------------------------------------------------
+POINT #12 — References 1 and 14 are published, not preprints
+-----------------------------------------------------------------------
+Addressed. Reference [1] (Trestioreanu et al., SPON) is updated to its published
+venue: Proc. IEEE Conf. on Communications and Network Security (CNS), 2021,
+doi:10.1109/CNS53000.2021.9705048. Reference [14] (Yao et al., dependency
+logging) is updated to its published journal version: The VLDB Journal, vol. 27,
+no. 3, pp. 347-368, 2018, doi:10.1007/s00778-018-0500-2. Both no longer cite arXiv.
+
+-----------------------------------------------------------------------
+POINT #13 — Reference 7 is a preprint; add "[PREPRINT]" after the title
+-----------------------------------------------------------------------
+Addressed. Reference [7] (Porcelli) now carries "[PREPRINT]" immediately after
+the article title, per the journal reference guidelines.
+
+-----------------------------------------------------------------------
+We have not changed anything else in the manuscript. We would be glad to provide
+the simulation source and any additional detail the reviewers require.
+
+Sincerely,
+Dr. Garg

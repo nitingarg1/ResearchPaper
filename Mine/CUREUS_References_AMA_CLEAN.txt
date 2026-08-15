@@ -1,0 +1,75 @@
+=================================================================
+CLEAN CUREUS AMA REFERENCES — 16 entries, NO brackets
+=================================================================
+The "Convert references" tool dropped reference 4 and left [n]
+brackets in the text. Use THESE instead.
+
+HOW TO ENTER:
+- Best: enter each one MANUALLY via "Add reference" in Cureus, 
+  picking the correct TYPE shown in << >> for each.
+- Do NOT include the [n] number or square brackets in the text.
+- For websites, replace <DATE> with the date you accessed it
+  (e.g., December 22, 2026).
+- Numbers below (1-16) are just for your tracking; Cureus assigns
+  its own based on body citation order.
+=================================================================
+
+1  <<Journal article / Preprint>>
+Trestioreanu L, Nita-Rotaru C, Malhotra A, State R: SPON: enabling resilient inter-ledger payments with an intrusion-tolerant overlay. arXiv. 2021. 10.48550/arXiv.2110.09207
+
+2  <<Website>>
+US Department of the Treasury: Treasury announces federal government will phase out paper checks. (2025). Accessed: <DATE>: https://home.treasury.gov/news/press-releases/sb0223
+
+3  <<Website>>
+The White House: Fact sheet: modernizing payments to and from America's bank account. (2025). Accessed: <DATE>: https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-modernizes-payments-to-and-from-americas-bank-account/
+
+4  <<Journal article>>   *** THIS IS THE ONE THAT KEEPS GETTING DROPPED ***
+Khiaonarong T, Leinonen H, Rizaldy R: Operational resilience in digital payments: experiences and issues. IMF Working Papers. 2021, 2021:1. 10.5089/9781616355913.001
+   NOTE: title MUST be "resilience" (not "durability") to match the DOI,
+   or Cureus rejects it.
+
+5  <<Website>>
+Committee on Payments and Market Infrastructures: Fast payments - enhancing the speed and availability of retail payments. CPMI Report No. 154. (2016). Accessed: <DATE>: https://www.bis.org/cpmi/publ/d154.htm
+
+6  <<Website>>
+Federal Reserve Financial Services: FedACH processing schedule. (2022). Accessed: <DATE>: https://www.frbservices.org/resources/resource-centers/same-day-ach/fedach-processing-schedule.html
+
+7  <<Journal article / Preprint>>
+Porcelli L: A feature engineering approach for business impact-oriented failure detection in distributed instant payment systems. arXiv. 2025. 10.48550/arXiv.2510.21710
+
+8  <<Website>>
+Nacha: Return reason code guide. (2026). Accessed: <DATE>: https://www.nacha.org/products/return-reason-code-guide
+
+9  <<Website>>
+Nacha: ISO 20022 guide to mapping U.S. ACH return information. (2023). Accessed: <DATE>: https://www.nacha.org/content/iso-20022-ach-mapping-guide
+
+10  <<Journal article>>
+Ramalingam G, Vaswani K: Fault tolerance via idempotence. ACM SIGPLAN Not. 2013, 48:249-262. 10.1145/2429069.2429100
+
+11  <<Journal article>>
+Helland P: Life beyond distributed transactions. Queue. 2016, 14:69-98. 10.1145/3012426.3025012
+   NOTE: title shortened to match the DOI's official title (the Queue
+   reprint has no "apostate's opinion" subtitle). Keeps Cureus happy.
+
+12  <<Complete book>>
+Hohpe G, Woolf B: Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions. Addison-Wesley, Boston, MA; 2003.
+
+13  <<Complete book>>
+Kleppmann M: Designing Data-Intensive Applications. O'Reilly Media, Sebastopol, CA; 2017.
+
+14  <<Journal article / Preprint>>
+Yao C, Zhang M, Lin Q, Ooi BC, Xu J: Scaling distributed transaction processing and recovery based on dependency logging. arXiv. 2017. 10.48550/arXiv.1703.02722
+
+15  <<Journal article>>
+Garcia-Molina H, Salem K: Sagas. ACM SIGMOD Rec. 1987, 16:249-259. 10.1145/38713.38742
+
+16  <<Complete book>>
+Gray J, Reuter A: Transaction Processing: Concepts and Techniques. Morgan Kaufmann, San Francisco, CA; 1993.
+
+=================================================================
+AFTER ENTERING, CONFIRM:
+  [ ] Exactly 16 references (count them - you currently have 15)
+  [ ] Reference 4 (IMF "resilience") is present
+  [ ] NO square brackets [ ] anywhere in any reference text
+  [ ] Each body citation [1]-[16] maps to the right reference
+=================================================================

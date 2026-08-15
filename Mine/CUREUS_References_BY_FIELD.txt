@@ -1,0 +1,216 @@
+==================================================================
+CUREUS REFERENCES — FIELD BY FIELD
+==================================================================
+For each reference: click "Add reference", choose the TYPE, then
+fill ONLY the fields listed. Leave any field blank if it says "(leave empty)".
+For websites, put the date you looked at it in "Access date".
+==================================================================
+
+
+------------------------------------------------------------------
+REFERENCE 1   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Trestioreanu L, Nita-Rotaru C, Malhotra A, State R
+Title:        SPON: enabling resilient inter-ledger payments with an intrusion-tolerant overlay
+Source name:  arXiv
+Year:         2021
+Volume:       (leave empty)
+Pages:        (leave empty)
+DOI:          10.48550/arXiv.2110.09207
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 2   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      US Department of the Treasury
+Title:        Treasury announces federal government will phase out paper checks
+Year:         2025
+Access date:  <the date you opened it, e.g. December 22, 2026>
+URL:          https://home.treasury.gov/news/press-releases/sb0223
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 3   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      The White House
+Title:        Fact sheet: modernizing payments to and from America's bank account
+Year:         2025
+Access date:  <the date you opened it>
+URL:          https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-modernizes-payments-to-and-from-americas-bank-account/
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 4   |   TYPE: Journal article    *** the one that kept dropping ***
+------------------------------------------------------------------
+Authors:      Khiaonarong T, Leinonen H, Rizaldy R
+Title:        Operational resilience in digital payments: experiences and issues
+Source name:  IMF Working Papers
+Year:         2021
+Volume:       2021
+Pages:        1
+DOI:          10.5089/9781616355913.001
+URL:          (leave empty)
+** Title MUST say "resilience" (not "durability") or Cureus rejects it. **
+
+
+------------------------------------------------------------------
+REFERENCE 5   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      Committee on Payments and Market Infrastructures
+Title:        Fast payments - enhancing the speed and availability of retail payments
+Year:         2016
+Access date:  <the date you opened it>
+URL:          https://www.bis.org/cpmi/publ/d154.htm
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 6   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      Federal Reserve Financial Services
+Title:        FedACH processing schedule
+Year:         2022
+Access date:  <the date you opened it>
+URL:          https://www.frbservices.org/resources/resource-centers/same-day-ach/fedach-processing-schedule.html
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 7   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Porcelli L
+Title:        A feature engineering approach for business impact-oriented failure detection in distributed instant payment systems
+Source name:  arXiv
+Year:         2025
+Volume:       (leave empty)
+Pages:        (leave empty)
+DOI:          10.48550/arXiv.2510.21710
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 8   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      Nacha
+Title:        Return reason code guide
+Year:         2026
+Access date:  <the date you opened it>
+URL:          https://www.nacha.org/products/return-reason-code-guide
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 9   |   TYPE: Website
+------------------------------------------------------------------
+Authors:      Nacha
+Title:        ISO 20022 guide to mapping U.S. ACH return information
+Year:         2023
+Access date:  <the date you opened it>
+URL:          https://www.nacha.org/content/iso-20022-ach-mapping-guide
+DOI:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 10   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Ramalingam G, Vaswani K
+Title:        Fault tolerance via idempotence
+Source name:  ACM SIGPLAN Notices
+Year:         2013
+Volume:       48
+Pages:        249-262
+DOI:          10.1145/2429069.2429100
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 11   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Helland P
+Title:        Life beyond distributed transactions
+Source name:  Queue
+Year:         2016
+Volume:       14
+Pages:        69-98
+DOI:          10.1145/3012426.3025012
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 12   |   TYPE: Complete book
+------------------------------------------------------------------
+Authors:      Hohpe G, Woolf B
+Title:        Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions
+Publisher:    Addison-Wesley
+Location:     Boston, MA
+Year:         2003
+DOI:          (leave empty)
+URL:          https://www.enterpriseintegrationpatterns.com/
+Access date:  <the date you opened it>
+
+
+------------------------------------------------------------------
+REFERENCE 13   |   TYPE: Complete book
+------------------------------------------------------------------
+Authors:      Kleppmann M
+Title:        Designing Data-Intensive Applications
+Publisher:    O'Reilly Media
+Location:     Sebastopol, CA
+Year:         2017
+DOI:          (leave empty)
+URL:          https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/
+Access date:  <the date you opened it>
+
+
+------------------------------------------------------------------
+REFERENCE 14   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Yao C, Zhang M, Lin Q, Ooi BC, Xu J
+Title:        Scaling distributed transaction processing and recovery based on dependency logging
+Source name:  arXiv
+Year:         2017
+Volume:       (leave empty)
+Pages:        (leave empty)
+DOI:          10.48550/arXiv.1703.02722
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 15   |   TYPE: Journal article
+------------------------------------------------------------------
+Authors:      Garcia-Molina H, Salem K
+Title:        Sagas
+Source name:  ACM SIGMOD Record
+Year:         1987
+Volume:       16
+Pages:        249-259
+DOI:          10.1145/38713.38742
+URL:          (leave empty)
+
+
+------------------------------------------------------------------
+REFERENCE 16   |   TYPE: Complete book
+------------------------------------------------------------------
+Authors:      Gray J, Reuter A
+Title:        Transaction Processing: Concepts and Techniques
+Publisher:    Morgan Kaufmann
+Location:     San Francisco, CA
+Year:         1993
+DOI:          (leave empty)
+URL:          https://shop.elsevier.com/books/transaction-processing/gray/978-0-08-051955-5
+Access date:  <the date you opened it>
+
+==================================================================
+TIPS:
+- Authors box: type as "Surname Initials", separated by commas.
+  Example: Gray J, Reuter A   (J and A are the first initials)
+- Title: sentence case for articles (only first word capital);
+  Title Case for books (every main word capital) - already done above.
+- DOI box: paste ONLY the number like 10.1145/2429069.2429100
+  (no "doi:" in front, no period after).
+- Journal articles need a Source name; books need Publisher + Location.
+- After all 16: count them = 16, and make sure ref 4 is there.
+==================================================================

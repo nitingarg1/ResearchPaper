@@ -1,0 +1,7 @@
+model,task,sample,arm,constraints,met,load_ok,n_files,spec_present
+opencode-nemotron-3-ultra-free,project_tracker,1,A_vibe,22,0,0,15,
+opencode-nemotron-3-ultra-free,project_tracker,1,A_spec,22,0,0,0,0
+opencode-nemotron-3-ultra-free,project_tracker,1,A_specvibe,22,0,0,0,0
+opencode-nemotron-3-ultra-free,project_tracker,2,A_vibe,22,0,0,0,
+opencode-nemotron-3-ultra-free,project_tracker,2,A_spec,22,0,0,0,0
+opencode-nemotron-3-ultra-free,project_tracker,2,A_specvibe,22,0,0,0,0

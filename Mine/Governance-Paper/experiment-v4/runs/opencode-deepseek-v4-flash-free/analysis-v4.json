@@ -1,0 +1,103 @@
+{
+  "dir": "/Users/nitingarg/Personal/ResearchPapers/Mine/Governance-Paper/experiment-v4/runs/opencode-deepseek-v4-flash-free",
+  "n_tasks": 5,
+  "samples_per_cell": 4,
+  "arms": [
+    "A0",
+    "A2",
+    "A1"
+  ],
+  "per_arm": {
+    "A0": {
+      "pass_pct": 81.4,
+      "task_mean_pct": 81.4,
+      "ci95": [
+        74.3,
+        85.7
+      ],
+      "load_fail_pct": 5.0
+    },
+    "A2": {
+      "pass_pct": 83.6,
+      "task_mean_pct": 83.6,
+      "ci95": [
+        62.1,
+        98.6
+      ],
+      "load_fail_pct": 10.0
+    },
+    "A1": {
+      "pass_pct": 89.3,
+      "task_mean_pct": 89.3,
+      "ci95": [
+        79.3,
+        99.3
+      ],
+      "load_fail_pct": 10.0
+    }
+  },
+  "task_level_table": {
+    "expr_eval": {
+      "A0": 85.7,
+      "A2": 100.0,
+      "A1": 75.0
+    },
+    "lru_ttl_cache": {
+      "A0": 67.9,
+      "A2": 42.9,
+      "A1": 96.4
+    },
+    "order_state_machine": {
+      "A0": 82.1,
+      "A2": 82.1,
+      "A1": 100.0
+    },
+    "rate_limiter": {
+      "A0": 85.7,
+      "A2": 92.9,
+      "A1": 100.0
+    },
+    "retry_idempotent": {
+      "A0": 85.7,
+      "A2": 100.0,
+      "A1": 75.0
+    }
+  },
+  "paired_task_tests": {
+    "A1_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 3.0,
+      "p": 0.3125
+    },
+    "A2_vs_A0": {
+      "test": "wilcoxon",
+      "stat": 4.0,
+      "p": 0.7127018566581784
+    },
+    "A1_vs_A2": {
+      "test": "wilcoxon",
+      "stat": 7.0,
+      "p": 1.0
+    }
+  },
+  "mixed_effects": {
+    "A1_vs_A0": {
+      "method": "GEE(exchangeable, cluster=task)",
+      "coef_is_b": 0.6421616258270785,
+      "p": 0.3300640981194475,
+      "or": 1.900584795321639
+    },
+    "A1_vs_A2": {
+      "method": "GEE(exchangeable, cluster=task)",
+      "coef_is_b": 0.49358381733148426,
+      "p": 0.6520016867457263,
+      "or": 1.6381766381766376
+    }
+  },
+  "interpretation": {
+    "spec_beats_cot": true,
+    "spec_minus_cot_pts": 5.7,
+    "cot_minus_direct_pts": 2.2,
+    "decisive_contrast": "A1_vs_A2"
+  }
+}

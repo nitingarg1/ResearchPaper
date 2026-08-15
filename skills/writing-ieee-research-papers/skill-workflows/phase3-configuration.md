@@ -12,21 +12,14 @@ Skill Output: Style profile, source strategy, paper type, verification readiness
 **Objective:** Extract user's writing style from sample papers
 
 **Process:**
-1. Access sample papers from: `/Users/nitingarg/Personal/ResearchPapers/Sample/`
-2. Parse each document (PDF, Word, etc.)
-3. Extract text and analyze:
-   - Vocabulary frequency and complexity (80/20 words)
-   - Average sentence length
-   - Sentence structure variety (simple/compound/complex ratio)
-   - Paragraph length patterns
-   - Transition word preferences
-   - Evidence and example usage patterns
-   - Active vs. passive voice ratio
-   - Technical depth vs. accessibility balance
-   - Citation style and frequency
-   - Argumentation patterns (inductive/deductive)
-
-4. Create internal "Style Profile" document
+1. Access sample papers from the path in `config.json` (`directories.samplePapersPath`)
+2. Parse + measure with the real tool (no guessing):
+   ```bash
+   python scripts/extract_corpus.py --mode parse --in <samplePapersPath>
+   ```
+   This writes `_parsed/_summary.json` with avg sentence length, headings, word counts.
+3. Save one paper's stats as `corpus_stats.json` — verify_paper.py uses it for style-match.
+4. From the measured numbers, summarize:
 
 **Output to User:**
 ```
@@ -110,13 +103,22 @@ Timeline: [search will take 10-15 minutes]
 
 ---
 
-### 3.3: Paper Type Selection
+### 3.3: Format & Paper Type Selection
 
-**Objective:** Determine output format (conference vs. journal)
+**Objective:** Determine standard (IEEE or ACM) and output type (conference vs. journal)
 
-**Presentation:**
+**Step 1 — Ask format:**
 ```
-What type of IEEE paper are you targeting?
+Which formatting standard? (Type: IEEE or ACM)
+- IEEE (default): engineering/CS venues; full export via scripts/to_ieee_docx.py
+  See references/ieee_formatting_specs.md
+- ACM: CHI/SIGCOMM/KDD-style; drafted to references/acm_formatting_specs.md
+  (Markdown output; docx export is IEEE-only for now)
+```
+
+**Step 2 — Ask type:**
+```
+What paper type are you targeting?
 
 CONFERENCE PAPER
 - Length: 8-12 pages
@@ -152,7 +154,7 @@ PAPER TYPE: [Conference/Journal]
 PAGE RANGE: [8-12 / 15-20+]
 SECTIONS: [standard template]
 TARGET VENUE: [if provided]
-IEEE COMPLIANCE: Verified
+FORMAT: [IEEE/ACM] COMPLIANCE: Verified
 ```
 
 ---

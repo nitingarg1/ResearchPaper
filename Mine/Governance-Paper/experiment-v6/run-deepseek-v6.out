@@ -1,0 +1,13 @@
+[1/12] opencode-deepseek-v4-flash-free bank_service s1 A0
+[2/12] opencode-deepseek-v4-flash-free bank_service s1 A1_oneshot
+[3/12] opencode-deepseek-v4-flash-free bank_service s1 A1_staged
+[4/12] opencode-deepseek-v4-flash-free bank_service s2 A0
+[5/12] opencode-deepseek-v4-flash-free bank_service s2 A1_oneshot
+[6/12] opencode-deepseek-v4-flash-free bank_service s2 A1_staged
+[7/12] opencode-deepseek-v4-flash-free bank_service s3 A0
+[8/12] opencode-deepseek-v4-flash-free bank_service s3 A1_oneshot
+[9/12] opencode-deepseek-v4-flash-free bank_service s3 A1_staged
+[10/12] opencode-deepseek-v4-flash-free bank_service s4 A0
+[11/12] opencode-deepseek-v4-flash-free bank_service s4 A1_oneshot
+[12/12] opencode-deepseek-v4-flash-free bank_service s4 A1_staged
+wrote /Users/nitingarg/Personal/ResearchPapers/Mine/Governance-Paper/experiment-v6/runs/opencode-deepseek-v4-flash-free/results-v6.csv (12 rows)

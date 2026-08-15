@@ -1,0 +1,14 @@
+FIGURE UPLOAD GUIDE — upload the HD files from CUREUS_Figures_HD/ (300 DPI PNG or vector PDF).
+Paste each caption into the Cureus media box. In the body, figures are referenced where marked [Figure N: ...].
+
+Figure 1  -> CUREUS_Figures_HD/Figure1_architecture.(pdf|png)
+  Caption: Resilient payment infrastructure architecture for high-scale insurance platforms
+
+Figure 2  -> CUREUS_Figures_HD/Figure2_state_machine.(pdf|png)
+  Caption: Canonical payment state machine across check, EFT, and digital payment journeys
+
+Figure 3  -> CUREUS_Figures_HD/Figure3_EFT_sequence.(pdf|png)
+  Caption: Sequence diagram for EFT-based insurance claim disbursement
+
+Figure 4  -> CUREUS_Figures_HD/Figure4_idempotent_retry.(pdf|png)
+  Caption: Idempotent retry flow for preventing duplicate insurance payments

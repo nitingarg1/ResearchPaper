@@ -1,0 +1,246 @@
+%% GAISS 2026 — Track 08 submission (DOUBLE-BLIND, IEEE conference format)
+%% Compile on Overleaf: choose pdfLaTeX. Uses IEEEtran (conference mode).
+%% Figure: figure1-track08.pdf must be in the same folder.
+%% Anonymized for review: no author names, affiliations, acknowledgments, or self-identifying links.
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Specifications as Governance Artifacts:\\
+Human--AI Collaboration and Oversight for AI-Generated Code}
+
+%% DOUBLE-BLIND: author block anonymized for review.
+\author{\IEEEauthorblockN{Anonymous Author(s)}
+\IEEEauthorblockA{\textit{Affiliation withheld for double-blind review}\\
+Track 08: Human--AI Collaboration, Socio-Technical Impacts \& Governance}}
+
+\maketitle
+
+\begin{abstract}
+AI coding assistants now write a large share of production software, and they write it fast. This shifts software engineering from writing code to \emph{governing} it: deciding who is accountable for AI-generated behavior, how divergence from intent is detected, and how humans and models divide the labor of oversight. Most teams lack a structured answer, and AI-generated code reaches production carrying security defects, functional bugs, and behavioral drift. We present a specification-driven governance framework that treats the specification as the primary \emph{governance artifact} and the shared contract for human--AI collaboration. The framework adds a specification review gate modeled on the high-level and low-level design (HLD/LLD) reviews teams already trust; it then treats the approved specification, HLD, and LLD as an explicit, auditable baseline against which generated code is checked for drift, routing every flagged drift to a human for reconciliation. We make the collaboration concrete---defining author, reviewer, model, and reconciler roles as a responsibility assignment (RACI) and specifying the audit trail the baseline produces---and align the control points to the NIST AI RMF, ISO/IEC 42001, and the EU AI Act. We evaluate with a controlled within-subject human study of five reviewers performing baseline-anchored versus code-only drift review on real AI-generated services, and---to check robustness in a separate population---a large automated-reviewer replication (three models, 90 machine reviews) of the same design. The human study reports an honest, sharp result: an approved specification did \textbf{not} increase the number of drifts reviewers caught (recall 0.53 vs 0.52, $p=0.69$), but it made findings \emph{attributable}---reviewers tied 81\% of findings to a named requirement versus 0\% without a baseline ($p=0.043$)---and raised confidence, at a significant effort cost ($\approx$48 vs 27 min, $p=0.043$). The automated replication reproduces the pattern (recall unchanged, $p=0.95$; attribution $0.67$ vs $0.00$, $p<10^{-4}$ across all models), convergent evidence that the effect is a property of the review setup, not any one reviewer. We release an anonymized artifact with all materials.
+\end{abstract}
+
+\begin{IEEEkeywords}
+human--AI collaboration, AI governance, accountability, audit trails, specification-driven development, oversight, code generation, large language models
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\textbf{Motivation.} AI coding assistants have moved from novelty to infrastructure, generating code across the lifecycle with broad industry adoption \cite{ref1,ref2}. They speed routine work, but the governance story is harder. Controlled studies report large gains yet also slowdowns and quality concerns under real conditions \cite{ref3}, and the tools generate code that compiles and runs while hiding defects \cite{ref4,ref5}. When that code ships, a socio-technical question follows that is not primarily about model capability: \emph{who is accountable for the behavior, how is divergence from intent detected, and how do humans and models divide oversight?}
+
+\textbf{The gap.} AI assistants increase the volume of code but not our confidence that it is correct, secure, or aligned with intent. The bottleneck moves from writing to verification. Empirical studies show the consequences: security weaknesses in AI-generated code reach production repositories \cite{ref6}; bugs cluster in familiar patterns including hallucinated objects and misused interfaces \cite{ref7,ref8}; and generated code drifts from intended behavior over iterations. Current practice treats this at the point of output---reviewing what the model produces and adding checks after generation. This is necessary but costly, scales poorly, and leaves the \emph{collaboration} undefined: with no shared artifact stating what the code should do, a reviewer must reconstruct intent, cannot cleanly attribute a defect to a violated requirement, and cannot hand accountability to a named role. No widely adopted framework treats the specification as the enforceable control layer and shared human--AI contract across the lifecycle. That is the gap we close.
+
+\textbf{Research questions.}
+\emph{RQ1 (Governance):} How can a specification-driven framework structure human--AI collaboration so AI-generated code is governed---detectably drifted, accountably owned, and auditable? \emph{RQ2 (Oversight):} When humans review AI-generated code against an approved baseline versus the code alone, how does the baseline change what reviewers catch, how confident and aligned they are, and what it costs?
+
+\textbf{Contributions.} (1)~A specification-driven governance framework mapping specification artifacts to lifecycle control points, with a review gate modeled on HLD/LLD reviews. (2)~An explicit collaboration structure: author/reviewer/model/reconciler roles as a RACI, and the audit trail the baseline produces. (3)~Alignment of control points to the NIST AI RMF, ISO/IEC 42001, and the EU AI Act. (4)~A risk taxonomy linking AI-code failure modes to governance gaps and control points. (5)~A controlled \emph{human} study of specification-anchored versus code-only drift review, with a large automated-reviewer replication, showing that a baseline makes findings attributable and accountable rather than merely more numerous---to our knowledge among the first empirical measurements of the specification-anchored review act itself.
+
+\section{Related Work}
+
+\textbf{Specification-driven development.} This approach treats the specification as source of truth and code as a secondary artifact. Piskala defines three levels of rigor from spec-first to spec-as-source \cite{ref9}. Marri embeds security principles (CWE/MITRE Top 25) into a machine-readable constitution, reporting a 73\% defect reduction in a self-reported case study \cite{ref10}. We generalize beyond security to functional correctness and drift, and treat the specification as the \emph{shared contract for human--AI collaboration}, not only a generation constraint.
+
+\textbf{Quality of AI-generated code.} Li et al.\ report limited functional correctness and pervasive code smells across 65{,}325 suggestions \cite{ref4}; Kharma et al.\ find memory-safety issues, hard-coded secrets, and cryptographic misuse \cite{ref5}. Molison et al.\ find maintainability/reliability gaps \cite{ref11}; Sun et al.\ show quality trade-offs under ISO/IEC 25010 \cite{ref12}; Wadhwa et al.\ show automated revision needs ranking to avoid unintended changes \cite{ref13}. Failure-mode studies catalog bugs and hallucinations \cite{ref7,ref8} and document security weaknesses reaching production \cite{ref6}. These supply our taxonomy's failure categories.
+
+\textbf{Governance frameworks.} SAFE-AI emphasizes safety, auditability, and explainability \cite{ref14}; Lyashkevych et al.\ map LLM risks across eight lifecycle stages \cite{ref15}; Taldenko proposes a five-phase control/verification model \cite{ref16}; Alenezi argues for reorganizing around orchestration and human--AI collaboration \cite{ref17}; Sonkin and Tudose add workflow tooling \cite{ref18}. The closest work, Farrag, argues specification discipline---not model capability---is the binding constraint on dependability \cite{ref3}. We agree and build on it, but ground governance in established review practice and make the human collaboration explicit and measured. Unlike these frameworks \cite{ref14,ref15,ref16,ref17,ref18}, which remain conceptual or output-focused, ours is anchored in existing HLD/LLD review practice, measured in a controlled human study, and mapped to recognized standards.
+
+\textbf{Standards and human oversight.} Organizations face concrete obligations: the NIST AI RMF's Govern/Map/Measure/Manage functions \cite{ref19}, ISO/IEC 42001's AI management system with documented controls and audit trails \cite{ref20}, and the EU AI Act's high-risk obligations for risk management, record-keeping, and human oversight \cite{ref21}. Prior software-engineering governance frameworks rarely connect to these; we map to them in Section~\ref{sec:standards}. From human factors, work on trust in automation shows appropriate reliance depends on transparency and calibrated confidence \cite{ref22}, and work on human oversight stresses that ``meaningful'' oversight requires a human who can understand, contest, and override---not merely be nominally in the loop \cite{ref23}. Our contribution to this thread is empirical: we measure how a shared specification changes reviewers' drift-detection behavior, confidence, agreement, and effort.
+
+\textbf{LLM-assisted review tools.} A parallel line automates code review itself: LLM agents that read a change and emit review comments \cite{ref24,ref25}. These operate on the code \emph{output} without an approved contract, so they can flag issues but cannot tie a finding to a governed requirement or produce an accountability trail. We do not merely contrast with this line conceptually: our automated-reviewer study (Section~\ref{sec:human}) places strong LLMs in the reviewer seat under both conditions and finds the same structural gap---attribution collapses to exactly 0.00 without a baseline---so an LLM reviewer, like a human, needs the approved specification to make findings attributable and auditable. We therefore view such tools as \emph{complementary}: a natural occupant of the pre-screen seat in our loop, not a substitute for the governance baseline.
+
+\textbf{Positioning.} To our knowledge, no prior framework combines a closely reviewed specification, a document-versus-code drift check, human reconciliation, an explicit accountability structure (RACI + audit trail), a standards mapping, and a controlled human study of the review activity itself. That combination is our gap.
+
+\section{The Governance Framework}
+
+\textbf{A. Design principles.} The specification is the governance artifact, and every control point derives authority from it. Three principles: \emph{govern the input before the output} (a reviewed specification is cheaper to fix than generated code); \emph{make the baseline explicit and auditable} (the approved specification, HLD, and LLD form one reference baseline that every check and accountability decision refers to); and \emph{keep a human in the loop for judgment, not volume} (automation flags drift; a named human decides what is correct).
+
+\textbf{B. Lifecycle control points.} Five points, each producing an artifact the next consumes (Fig.~\ref{fig:flow}): (1)~\emph{specification authoring} (write specification, HLD, LLD before code); (2)~\emph{specification review gate} (reviewers approve them as the baseline); (3)~\emph{guided generation} (the model generates from approved documents); (4)~\emph{drift detection} (compare code against the baseline, flag divergence); (5)~\emph{reconciliation} (a human resolves each drift; the team updates code or documents).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.52\columnwidth]{figure1-track08.png}
+\caption{Reference flow. The approved specification, HLD, and LLD form the auditable baseline governing generation, drift detection, and reconciliation; a flagged drift routes to a human who corrects the code or updates the documents and re-approves the baseline.}
+\label{fig:flow}
+\end{figure}
+
+\textbf{C. The specification review gate.} The centerpiece. Mature teams run HLD/LLD reviews before building, catching design defects while cheap to fix; we apply the same discipline to the specification driving generation. Reviewers check completeness, clear interfaces, explicit constraints, and testable behavior, resolving ambiguity \emph{before} generation because ambiguity becomes a code defect. These gate criteria---completeness, clear interfaces, explicit constraints, and testable behavior---are our operational definition of a \emph{high-quality} specification: quality is not assumed but enforced at the gate, and a specification that fails them is revised before it can serve as the baseline. As our model studies (Section~\ref{sec:model}) show, the benefit depends on delivery: a reviewed specification governing a separate generation step helps, whereas one merely inlined in a prompt does not.
+
+\textbf{D. Collaboration: roles and audit trail.} A governance framework must say \emph{who is accountable for what}. Table~\ref{tab:raci} defines roles across the control points via RACI. The model is Responsible for generation but never Accountable; accountability always rests with a human---the operational meaning of ``meaningful oversight'' \cite{ref23}. The framework also produces an \textbf{audit trail} as a by-product: (i)~the approved baseline with approver and timestamp; (ii)~the generation record linking a build to the baseline version and model; (iii)~the drift log, listing each divergence with the invariant or clause it violates; and (iv)~the reconciliation record, stating for each drift whether code or document changed, by whom, and why. Each AI-generated behavior thus traces to an approved requirement and an accountable human decision.
+
+\begin{table}[t]
+\caption{Responsibility Assignment (RACI). A/R/C/I = accountable/responsible/consulted/informed.}
+\label{tab:raci}
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Control point & Author & Rev. & Model & Recon. & Owner \\
+\midrule
+Spec authoring   & R & C & C & I & A \\
+Review gate       & C & R & I & I & A \\
+Guided generation & I & I & R & I & A \\
+Drift detection   & I & R & C & C & A \\
+Reconciliation    & C & C & I & R & A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{E. Alignment to standards.}\label{sec:standards} Because the framework produces an explicit baseline, drift log, reconciliation record, and role assignment, its control points map onto recognized guidance (Table~\ref{tab:standards}). This is not a compliance claim; it shows the framework's mechanisms are the evidence these regimes ask organizations to produce.
+
+\begin{table}[t]
+\caption{Mapping control points to governance guidance.}
+\label{tab:standards}
+\centering
+\small
+\begin{tabular}{@{}p{1.7cm}p{1.7cm}p{1.7cm}p{1.7cm}@{}}
+\toprule
+Element & NIST AI RMF \cite{ref19} & ISO/IEC 42001 \cite{ref20} & EU AI Act \cite{ref21} \\
+\midrule
+Review gate & Map, Govern & Documented controls & Risk mgmt; tech.\ docs \\
+Explicit baseline & Govern & Records control & Record-keeping; traceability \\
+Drift detection & Measure & Performance eval. & Accuracy monitoring \\
+Reconciliation (RACI) & Govern, Manage & Roles \& resp. & Human oversight \\
+Audit trail & Manage & Documented info. & Logging \& traceability \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{F. Risk taxonomy.} Table~\ref{tab:risk} maps failure modes (from \cite{ref6,ref7,ref8}, staged per \cite{ref15}) to the governance gap each exploits and the control point that addresses it. The review gate encodes intent, drift detection catches divergence, and reconciliation resolves it while keeping the baseline authoritative.
+
+\begin{table}[t]
+\caption{Failure modes, governance gaps, and control points.}
+\label{tab:risk}
+\centering
+\small
+\begin{tabular}{@{}p{2.3cm}p{3.0cm}p{2.0cm}@{}}
+\toprule
+Failure mode & Gap exploited & Control point \\
+\midrule
+Specification ambiguity & Input unreviewed before generation & Review gate \\
+Hallucinated object/API \cite{ref7,ref8} & No baseline to compare against & Drift detection \\
+Missing/weak security control \cite{ref6} & Security intent absent from baseline & Gate + drift det. \\
+Changed data contract & No check code matches design & Drift detection \\
+Behavioral drift \cite{ref12} & No authoritative source of intent & Reconciliation \\
+Unintended change in revision \cite{ref13} & Fixes applied without judgment & Reconciliation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Human Study: Oversight With and Without a Baseline}
+\label{sec:human}
+
+The framework's central human act is \emph{drift review}---judging whether AI-generated code diverges from the agreed design. RQ2 asks what an approved baseline does for that act.
+
+\textbf{A. Design.} Five reviewers (3--10 years' experience) each performed two independent reviews of real AI-generated banking services in a within-subject, counterbalanced $2\times2$ design. In the \textbf{Baseline} condition a reviewer received the approved specification, HLD, and LLD and reviewed the code against it; in the \textbf{Code-only} condition they received only the public API and judged correctness. The Code-only condition is precisely today's default code-review workflow---a reviewer judging AI-generated code with no approved contract---so our within-subject study is a direct, controlled comparison of specification-anchored review against standard code-only review, not against a strawman. Each reviewer did one review of each type, and each service appeared in both conditions across the pool, removing reviewer- and service-level confounds. Reviewers worked alone---no running code, no AI assistant, no web---so the study measures \emph{human} review. They logged each drift (with violated rule and location), start/end time, and a five-point confidence rating.
+
+The two services are real generations from Section~\ref{sec:model}: Service~A is a 1{,}040-line multi-file build with clustered transfer defects; Service~B is smaller with limit- and statement-related defects. Ground truth was established by adjudicating every distinct reviewer claim against the source code, yielding 11 verified drifts in Service~A and 10 in Service~B. We adjudicate against code rather than only an executable suite because reviewers correctly identified real defects the suite did not exercise (e.g., a transfer path charging the credited account's daily-withdrawal limit); counting those as false positives would understate performance. Recall is the fraction of a service's adjudicated drifts a reviewer reported. We use paired (per-reviewer) Wilcoxon signed-rank tests.
+
+\textbf{B. Results.} The headline is an honest trade-off (Table~\ref{tab:human}).
+
+\begin{table}[t]
+\caption{Baseline vs Code-only drift review (5 reviewers, within-subject; paired Wilcoxon).}
+\label{tab:human}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Measure & Baseline & Code-only & $\Delta$ & $p$ \\
+\midrule
+Mean recall & 0.525 & 0.518 & +0.007 & 0.69 \\
+Mean attribution rate & 0.81 & 0.00 & \textbf{+0.81} & \textbf{0.043} \\
+Mean drifts found & 5.6 & 5.4 & +0.2 & --- \\
+Mean time (min) & 48.4 & 26.7 & +21.7 & \textbf{0.043} \\
+Mean confidence (1--5) & 4.2 & 3.4 & +0.8 & 0.068 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Recall did not improve.} Reviewers caught indistinguishable numbers of drifts with and without the baseline (0.525 vs 0.518, $p=0.69$). We state this plainly: it refutes the intuitive claim that a specification makes reviewers catch more bugs; on this task it did not.
+
+\emph{Attribution improved sharply---this is the effect.} We define a finding's \emph{attribution} as whether the reviewer tied it to a specific violated requirement (a named invariant) rather than a generic ``other.'' Baseline reviewers attributed 81\% of findings to a named clause; Code-only reviewers, lacking a contract, attributed 0\% ($\Delta=+0.81$, paired Wilcoxon $p=0.043$). This is the mechanism the framework claims: the same defects become \emph{ownable}---tied to an approved requirement---only when a baseline exists. Code-only reviewers repeatedly hedged that they ``could not tell whether the behavior was intended.''
+
+\emph{The baseline also raised confidence at a real time cost.} Baseline reviewers were more confident they had found the important drift (4.2 vs 3.4, $p=0.068$), and the baseline cost significantly more time---$\approx$48 vs 27 min ($p=0.043$)---because reviewers walked the invariant list method by method. Every reviewer, unprompted, judged Baseline ``more effective'' and Code-only ``guessing intent.'' Inter-rater agreement on drift \emph{detection} (Fleiss' $\kappa$) was moderate and mixed across small subgroups (0.20--0.63), too noisy at $n=2$--3 per cell to support a claim; we report it for completeness. The cost is recurring per-output drift-review labor---distinct from the one-time spec-gate cost that moves heavy review upstream (Section~\ref{sec:threats})---and it scales with the number of invariants walked against the code surface, so it is predictable rather than open-ended. It is also mitigable. Its dominant component, the manual invariant walk, is the most automatable part of the loop: a natural direction (untested here) is an LLM pre-screen that compares code against the baseline, attributes likely drifts, and---above a tunable threshold---routes them for regeneration before human review. Our automated-reviewer results only bound its plausibility: models attribute drift reliably (0.67) but recall only a fraction (0.38), so such a pre-screen could triage but not replace the human, who remains accountable.
+
+\textbf{C. Interpretation.} For an oversight audience, the recall null is the honest finding and the attribution gain is the contribution. A specification baseline did not make reviewers better bug-finders; it turned drift review into a \textbf{contract-anchored, attributable, higher-confidence activity---at a measurable time cost.} That is what an oversight regime wants: not merely more findings, but findings a named reviewer can tie to an approved requirement, defend, and hand off.
+
+\textbf{D. Automated-reviewer study at scale.} The human panel ($n=5$) is a real but small oversight signal. To test whether the pattern is robust in a second, independent population, we replicated the identical $2\times2$ design with a large language model in the reviewer seat, at scale. This is a \emph{conceptual convergent replication}---not added power for the human claim---checking whether the same structural pattern (null on recall, sharp gain on attribution) reappears when the reviewer is a model rather than a person. We stress it is a \emph{separate population}: it measures an automated reviewer, not a human, and we never conflate the two. Three strong assistants (Claude Opus~4.8, GPT-5.4, Gemini~3.1~Pro) each reviewed both services in both conditions, producing 90 machine reviews scored by the same adjudicated ground truth and attribution definition as the human study. The automated reviewer \emph{reproduces the human pattern precisely} (Table~\ref{tab:llm}): recall is unchanged between conditions ($\Delta=-0.001$, Mann--Whitney $p=0.95$), while attribution collapses from 0.67 under the baseline to \textbf{exactly 0.00} without it ($\Delta=+0.67$, $p<10^{-4}$), consistent across all three models. The Code-only attribution of 0.00 is structural: with no approved contract, there is no requirement to cite, for a human or a model alike. That the automated proxy matches the human panel on both the null and the effect is convergent evidence that an approved specification governs the \emph{accountability} of drift review, not its raw yield---a property of the review \emph{setup}, not of any one reviewer.
+
+\begin{table}[t]
+\caption{Automated-reviewer replication (3 models, 90 machine reviews; Mann--Whitney). Reproduces the human pattern.}
+\label{tab:llm}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Measure & Baseline & Code-only & $\Delta$ & $p$ \\
+\midrule
+Recall & 0.376 & 0.377 & $-0.001$ & 0.95 \\
+Attribution rate & 0.67 & 0.00 & \textbf{+0.67} & \textbf{$<10^{-4}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Supporting Studies}
+\label{sec:model}
+
+\textbf{A. Case study (mechanism).} We applied the framework to an insurance premium-payment microservice. At the review gate, reviewers resolved two problems before any code existed: an ambiguous duplicate-payment behavior (fixed by an explicit idempotency rule) and a missing mandatory audit field (added to the contract). After generation, drift detection flagged two divergences that \emph{passed the model's own tests}---a missing idempotency check that double-applied payments, and an omitted audit field---each routed to a human for correction. An unconstrained run carried both defects plus a weaker policy check into candidate code, caught by nothing until late review (author-conducted, illustrative; Section~\ref{sec:threats}).
+
+\textbf{B. Controlled model studies.} Using a held-out design (scored criteria appear in no prompt; a validated executable checker scores each generation), we studied how a specification should be \emph{delivered}. \emph{Delivery mode matters more than presence:} on a 20-invariant banking service, a one-shot arm asking for ``a specification, then code'' was indistinguishable from direct generation on a weak model (both 23.8\%), while a \emph{staged} arm---authoring a specification, then implementing from it in a fresh generation---nearly doubled the pass rate to 45.0\% and halved failed-to-assemble builds (trend, $p\approx0.18$, $n=4$; a second-pass confound remains, Section~\ref{sec:threats}). This is the framework's mechanism in miniature and motivates treating the specification as an artifact, not prompt text. \emph{Naive ``specify-first'' gains are largely deliberation:} across ten single-function families on two strong assistants, a chain-of-thought arm that reasoned without writing a specification captured almost all of the spec-first gain (e.g., 59\%$\rightarrow$95\% CoT$\rightarrow$92\% spec-first; spec-vs-CoT not significant, $p\approx0.28$--0.32). Claims that specification prompting dramatically improves quality should control for reasoning.
+
+\section{Discussion and Threats to Validity}
+\label{sec:threats}
+
+\textbf{Implications.} Most practice reviews model output, which grows costly as volume rises \cite{ref6,ref16}; we move heavy review to the specification, turning governance from a per-output into a per-specification cost. More importantly, the framework gives the human--AI collaboration a \emph{structure}---a shared contract, named roles (Table~\ref{tab:raci}), a divergence signal, and an audit trail. Our human study shows what that structure buys: not more bugs caught, but oversight that is contract-anchored, more confident, and attributable, at a real time cost whose price we can now state.
+
+\textbf{When it applies.} The framework is not free---the review gate adds upfront effort and baseline-anchored review itself costs more time. It pays off where correctness, auditability, and clear accountability matter (regulated, high-stakes, long-lived systems in finance, insurance, or healthcare, which also face the obligations of Section~\ref{sec:standards}) and fits poorly for throwaway work. Our model studies add a targeting rule: the generation-side benefit is largest for complex, multi-constraint work built by capable-but-imperfect models, and smallest for trivial tasks or models that saturate. On scalability, we conjecture the per-specification review cost grows sub-linearly with code volume where per-output review does not; the chief deployment barriers---authoring discipline and keeping the baseline synchronized---ease as drift detection is automated.
+
+\textbf{Future work.} Extend the specification into a durable post-check-in source of truth; automate drift detection against the LLD's data contracts and state machine; and scale the human study to more reviewers, tasks, and paid mid-strength models to move confidence and agreement effects from directional to established.
+
+\textbf{Threats.} \emph{Construct:} recall depends on the adjudicated ground truth, which we set by inspecting source precisely because a single suite missed real drifts; confidence is a subjective proxy; agreement is under-powered. At $n=5$ the paired signed-rank test bottoms out at $p=0.043$, so our significant results certify a consistent direction across reviewers, not a calibrated effect size; we read them as a strong pilot signal, not confirmatory evidence. Attribution is scored by whether a finding names a specific requirement; it measures accountability of the finding, not whether the fix is correct. Model-study checkers were validated against known-correct and known-naive references, and an import-isolation scoring bug was corrected before conclusions. \emph{Internal:} within-subject counterbalancing removes reviewer/service confounds for the Baseline-vs-Code-only contrast; the case study is a single author-conducted walkthrough (illustrative only); the staged model result carries a second-pass confound (Section~\ref{sec:model}). The automated-reviewer study is a separate population and offers convergent (not confirmatory) support for the human pattern; it is not a substitute for human oversight and could inherit model biases, so we report it alongside, not instead of, the human panel. \emph{External:} the human study is a deliberately small pilot---five reviewers on two services in one domain---so the confidence effect is directional (the attribution and effort effects are significant but on this task family). Three factors bound this limitation. First, the within-subject, counterbalanced design makes each reviewer their own control, so the paired contrasts do not rely on between-subject variance that a small $n$ would inflate. Second, the automated-reviewer replication ($n=90$) is a convergent check in a separate population: it reproduces the same structural pattern (recall null, attribution gain) with a model in the reviewer seat, but it is not a substitute for human evidence and adds no statistical power to the human claim. Third, a larger human study across more reviewers, services, and domains is the primary item of future work needed to move the confidence and agreement effects from directional to established. Model studies span three task scales across frontier and free-tier models but with small samples and model strength as a dominant confound. We present the framework's premise---that a reviewed specification governing generation and anchoring review improves the \emph{governance} of AI-assisted engineering---as supported in a bounded form. \emph{Ethics:} the study evaluates an artifact, not the reviewers; no sensitive data was collected; generated services are synthetic; the framework is defensive, and its audit trail supports accountability.
+
+\section{Conclusion}
+
+AI coding assistants have made code abundant and made governance---not writing---the new bottleneck, raising a socio-technical question: who is accountable for AI-generated behavior, how is drift detected, and how do humans and models share oversight. We presented a specification-driven governance framework that treats the specification as the governance artifact and the shared human--AI contract, made accountable via a RACI and audit trail and aligned to the NIST AI RMF, ISO/IEC 42001, and the EU AI Act. Evaluating the human side directly, an approved specification did \textbf{not} increase drifts caught but made findings \emph{attributable}---tied to a named requirement 81\% of the time versus 0\% without a baseline---at a significant effort cost; a large automated-reviewer replication reproduced this pattern exactly (recall unchanged, attribution 0.67 vs 0.00 across three models). Results are preliminary and directional. The broader message: specification discipline governs the dependability \emph{and accountability} of AI-assisted software---reviewing a clear specification, holding code accountable to it, and naming who decides yields calibrated, auditable oversight whose cost we can now state.
+
+\emph{Anonymized artifact (harnesses, generations, human-study response sheets, adjudication, analysis scripts) available at: [ANONYMIZED-ARTIFACT-LINK --- withheld for double-blind review].}
+
+\begin{thebibliography}{00}
+\bibitem{ref1} M. Alenezi and M. Akour, ``AI-Driven Innovations in Software Engineering: A Review of Current Practices and Future Directions,'' \emph{Applied Sciences}, vol.~15, no.~3, p.~1344, 2025.
+\bibitem{ref2} V. D. Kirova et al., ``Software Engineering Education Must Adapt and Evolve for an LLM Environment,'' in \emph{Proc. 55th ACM Tech. Symp. CS Education (SIGCSE)}, 2024.
+\bibitem{ref3} S. E. Farrag, ``The Productivity-Reliability Paradox: Specification-Driven Governance for AI-Augmented Software Development,'' arXiv:2605.01160, 2026.
+\bibitem{ref4} R. Li et al., ``A Multi-Dimensional Quality Evaluation of Code Generated by LLM-Based Tools Across Multiple Programming Languages,'' \emph{ACM Trans. Softw. Eng. Methodol.}, 2026.
+\bibitem{ref5} M. F. Kharma et al., ``Security and Quality in LLM-Generated Code: A Multi-Language, Multi-Model Analysis,'' \emph{IEEE Trans. Dependable Secure Comput.}, 2026.
+\bibitem{ref6} Y. Fu et al., ``Security Weaknesses of Copilot-Generated Code in GitHub Projects: An Empirical Study,'' \emph{ACM Trans. Softw. Eng. Methodol.}, 2025.
+\bibitem{ref7} F. Tambon et al., ``Bugs in Large Language Models Generated Code: An Empirical Study,'' \emph{Empirical Softw. Eng.}, vol.~30, 2025.
+\bibitem{ref8} Z. Zhang et al., ``LLM Hallucinations in Practical Code Generation: Phenomena, Mechanism, and Mitigation,'' \emph{Proc. ACM Softw. Eng.}, 2025.
+\bibitem{ref9} D. B. Piskala, ``Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants,'' arXiv:2602.00180, 2026.
+\bibitem{ref10} S. R. Marri, ``Constitutional Spec-Driven Development: Enforcing Security by Construction in AI-Assisted Code Generation,'' arXiv:2602.02584, 2026.
+\bibitem{ref11} A. Santa Molison et al., ``Is LLM-Generated Code More Maintainable and Reliable Than Human-Written Code?,'' in \emph{Proc. ACM/IEEE ESEM}, 2025.
+\bibitem{ref12} X. Sun et al., ``Quality Assurance of LLM-Generated Code: Addressing Non-Functional Quality Characteristics,'' arXiv:2511.10271, 2025.
+\bibitem{ref13} N. Wadhwa et al., ``CORE: Resolving Code Quality Issues Using LLMs,'' \emph{Proc. ACM Softw. Eng.}, vol.~1, no.~FSE, 2024.
+\bibitem{ref14} S. K. Navneet and J. Chandra, ``Rethinking Autonomy: Preventing Failures in AI-Driven Software Engineering,'' arXiv:2508.11824, 2025.
+\bibitem{ref15} M. Y. Lyashkevych et al., ``Security and Other Risks Related to LLM-Based Software Development,'' \emph{Ukrainian J. Inf. Technol.}, vol.~7, no.~1, 2025.
+\bibitem{ref16} I. Taldenko, ``Human-in-the-Loop Governance for LLM-Generated Code,'' \emph{EJSMT}, 2026.
+\bibitem{ref17} M. Alenezi, ``Rethinking Software Engineering for Agentic AI Systems,'' arXiv:2604.10599, 2026.
+\bibitem{ref18} V. Sonkin and C. Tudose, ``Beyond Snippet Assistance: A Workflow-Centric Framework for End-to-End AI-Driven Code Generation,'' \emph{Computers}, vol.~14, no.~3, p.~94, 2025.
+\bibitem{ref19} National Institute of Standards and Technology, ``Artificial Intelligence Risk Management Framework (AI RMF 1.0),'' NIST AI 100-1, 2023.
+\bibitem{ref20} International Organization for Standardization, ``ISO/IEC 42001:2023 --- Information technology --- Artificial intelligence --- Management system,'' 2023.
+\bibitem{ref21} European Parliament and Council, ``Regulation (EU) 2024/1689 (Artificial Intelligence Act),'' \emph{Off. J. Eur. Union}, 2024.
+\bibitem{ref22} J. D. Lee and K. A. See, ``Trust in Automation: Designing for Appropriate Reliance,'' \emph{Human Factors}, vol.~46, no.~1, pp.~50--80, 2004.
+\bibitem{ref23} B. Green, ``The Flaws of Policies Requiring Human Oversight of Government Algorithms,'' \emph{Comput. Law Secur. Rev.}, vol.~45, 2022.
+\bibitem{ref24} Z. Rasheed et al., ``AI-Powered Code Review with LLMs: Early Results,'' arXiv:2404.18496, 2024.
+\bibitem{ref25} F. S. A\dh alsteinsson et al., ``Rethinking Code Review Workflows with LLM Assistance: An Empirical Study,'' in \emph{Proc. ACM/IEEE Int. Symp. Empirical Softw. Eng. Meas. (ESEM)}, 2025, pp.~488--497.
+\end{thebibliography}
+
+\end{document}

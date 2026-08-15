@@ -1,0 +1,9 @@
+{
+  "defects": 6,
+  "escape_cost_A0": 330,
+  "escape_cost_A1": 10,
+  "benefit_ratio": 33.0,
+  "shift_left_pct_A1": 100.0,
+  "escaped_to_prod_A0": 3,
+  "escaped_to_prod_A1": 0
+}

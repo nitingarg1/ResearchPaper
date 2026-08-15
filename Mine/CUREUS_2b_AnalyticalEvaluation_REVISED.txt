@@ -1,0 +1,53 @@
+Analytical Evaluation
+
+Because this work proposes and evaluates a design artifact rather than a system deployed at a single carrier, this section evaluates the framework's central claims in two complementary ways: (i) closed-form analytical models with explicit assumptions and sensitivity analysis, and (ii) a discrete-event simulation that compares the proposed architecture against a baseline under identical injected rail-failure rates. Throughout, a clear distinction is maintained: the analytical expressions and simulation outputs are evidence about the framework's behavior under stated assumptions and parameters; they are not measurements from any carrier's production environment, and the specific reduction percentages should not be read as guaranteed operational outcomes. Parameter values are chosen to be plausible and, where possible, bounded by public references [5], [8], [9]; they remain inputs to be replaced with a carrier's own data.
+
+Duplicate-Payment Risk Model
+
+Derivation. Consider a single disbursement submitted to a payment provider. Let p be the probability that a submitted request times out before its response reaches the calling system, so that the provider may have accepted (and executed) the payment while the caller cannot confirm it. Let the caller operate a naive retry policy that resubmits whenever it fails to receive confirmation, up to a retry budget of r attempts.
+
+Assumptions. (A1) A timeout is independent of whether the provider accepted the payment, and successive attempts time out independently with the same probability p (a worst-case, memoryless assumption). (A2) The provider has no server-side deduplication under the naive policy, so each blind resubmission of an already-accepted payment produces exactly one duplicate execution. (A3) p is small (p << 1), consistent with published timeout/return behavior on production rails.
+
+Under these assumptions, the k-th retry is issued only if the caller has failed to receive confirmation on all k prior attempts, which occurs with probability p^k. Each such retry against an already-accepted payment yields one duplicate. The expected number of duplicate executions per payment under naive retry is therefore
+
+    E_dup_naive  =  Σ_{k=1..r} p^k  =  p (1 - p^r) / (1 - p).
+
+For small p this is dominated by the first term, E_dup_naive ≈ p, and it grows monotonically with the retry budget r. Aggregated over a monthly volume N, the expected duplicate count is approximately N · E_dup_naive, i.e. it scales with both the timeout probability and the retry aggressiveness.
+
+With enforced idempotency (Section on Idempotency and Duplicate Prevention), a resubmission carrying the same idempotency key does not create a second execution; the provider returns the original result. Let c denote end-to-end idempotency coverage—the probability that the key is honored across the API, provider, and ledger for a given rail. The residual expected duplicates become
+
+    E_dup_idem  ≈  (1 - c) · E_dup_naive,
+
+so E_dup_idem → 0 as c → 1. The practical implication is that duplicate-payment risk under naive retry scales with traffic volume, timeout probability, and retry budget, whereas under enforced idempotency it is bounded by integration coverage (1 - c) rather than by traffic volume.
+
+Sensitivity. The model is monotone and well-behaved in all three inputs. Duplicate risk is linear in N, increasing and concave in r (via 1 - p^r), and linear in the coverage gap (1 - c). The simulation below sweeps r and c explicitly and confirms these relationships numerically: baseline duplicates grow linearly with r, while proposed duplicates fall linearly with coverage toward zero.
+
+Operational Exception Load
+
+Derivation and assumptions. Let N be monthly payment volume and f the aggregate genuine failure rate across rails (returns, declines, invalid data), so that N · f exceptions arise from real payment failures. Separately, let unsafe retries generate duplicate-induced exceptions at the rate derived above. If a fraction d of the total exception load is duplicate-induced rather than caused by genuine failure, then eliminating unsafe retries removes that fraction—N · f · d/(1-d) items in terms of the genuine base, or equivalently the unsafe-retry component measured directly—without changing the underlying rail failure rate f. This separation is important: the framework does not claim to lower the rate at which rails genuinely fail; it claims to remove the self-inflicted exceptions that unsafe retries add on top of genuine failures, and to detect the genuine ones sooner.
+
+Illustration (not a measurement). To show the model's behavior, take N = 1,000,000, f = 0.5%, and d = 0.2. The model then attributes roughly 1,000 of about 5,000 monthly exceptions to unsafe retries—exceptions the idempotency and payment-identity controls are designed to prevent rather than triage. These numbers are an arithmetic illustration of the model, not an expected operational result for any specific carrier; a carrier would instantiate N, f, and d from its own observed data.
+
+Simulation-Based Evaluation
+
+Design. To evaluate the framework beyond closed-form analysis, a discrete-event simulation was implemented (stdlib Python, deterministic given a fixed seed) in which N payment intents traverse the canonical state machine. Each intent is assigned to a rail—check, EFT/ACH, or digital—according to a volume mix representative of a large insurer still running all three (30% check, 45% EFT/ACH, 25% digital). Each rail carries its own timeout probability p and genuine-failure probability f, with failure/return detection latencies reflecting the very different observability of the rails (checks clear slowly; digital fails fast). Rail failure and timeout probabilities are held identical across both arms so that any difference in outcomes is attributable to the architecture, not to the injected rail behavior.
+
+Two configurations are compared. The baseline mirrors common practice: per-application integrations, blind retry on ambiguous timeouts, and post-hoc reconciliation. The proposed configuration adds central orchestration, enforced idempotency (end-to-end coverage c = 0.98 in the main run), saga-based compensation, and automated reconciliation. Response variables are duplicate-payment count, total exceptions generated, the unsafe-retry subset of those exceptions, mean time to detect a genuine exception, and end-of-horizon unreconciled balance.
+
+Results. Table II reports the main run at N = 1,000,000, retry budget r = 2, and seed 42. Holding injected rail-failure rates equal, the proposed architecture reduces duplicate payments from 20,036 to 405 (about 98%), total exceptions from 30,675 to 11,089 (about 64%), mean time to detect a genuine exception from 79.1 to 12.0 hours (about 85%), and end-of-horizon unreconciled balance by about 97%. The residual duplicates under the proposed arm (405) correspond to the 1 - c = 2% of flows where idempotency is not honored end to end, matching the analytical bound E_dup_idem ≈ (1 - c) · E_dup_naive. Genuine exception counts are essentially unchanged between arms (10,639 vs 10,684), confirming that the improvement comes from eliminating self-inflicted duplicates and accelerating detection—not from masking real rail failures.
+
+Table II. Simulation results, baseline vs proposed architecture, under identical injected rail-failure rates (N = 1,000,000; r = 2; seed = 42). Figures are model outputs under the stated assumptions, not production measurements.
+
+Metric | Baseline | Proposed | Reduction
+Duplicate payments | 20,036 | 405 | 98.0%
+Total exceptions generated | 30,675 | 11,089 | 63.9%
+Unsafe-retry exceptions | 20,036 | 405 | 98.0%
+Genuine exceptions | 10,639 | 10,684 | ~0% (by design)
+Mean time to detect exception (hours) | 79.1 | 12.0 | 84.8%
+Unreconciled balance at horizon (USD) | 28,035,325 | 702,933 | 97.5%
+
+Sensitivity analysis. Two sweeps confirm the analytical predictions. First, varying the retry budget r from 0 to 5 (all else fixed) increases baseline duplicates linearly—0; 10,018; 20,036; 30,054; 40,072; 50,090—while proposed duplicates rise only marginally (0; 202; 405; 593; 786; 978), exactly the "scales with traffic and retries" versus "bounded by coverage" contrast the model predicts. Second, varying end-to-end idempotency coverage c at r = 2 drives proposed duplicates down linearly with the coverage gap: 2,016 at c = 0.90; 1,009 at 0.95; 405 at 0.98; 200 at 0.99; 22 at 0.999; and 0 at c = 1.0. This directly validates E_dup_idem ≈ (1 - c) · E_dup_naive and shows that the dominant lever for the proposed architecture is idempotency coverage, not payment volume.
+
+Threats to Validity
+
+Several threats temper the interpretation of these results. Construct validity: the response variables are model constructs; a deployed system would also incur costs (integration effort, provider idempotency gaps) the model does not price. Internal validity: results are deterministic given the seed but depend on the assumed rail mix, timeout, and failure distributions; real provider behavior under idempotency is not uniform across rails, so E_dup_idem is a lower bound rather than a guarantee. External validity: failure distributions vary by carrier, geography, and product line, so the specific percentages are not transferable without re-parameterization. Finally, the operator-workload and unreconciled-balance responses assume exceptions are largely independent, whereas correlated incidents—a provider outage or a bad batch file—produce bursts that stress queues differently. These are precisely the questions a prototype deployment and a production case study, discussed in the Future Work section, would need to answer; the simulation is intended to make the framework's mechanisms testable and its claims falsifiable, not to substitute for such field validation.

@@ -8,7 +8,8 @@ Skill Output: Verification report, publication-ready paper, compliance certifica
 ## Prerequisites
 
 This phase only runs after Part 1 successfully completes:
-- ✅ AI detection < 15% (averaged across 4 tools)
+- ✅ Local metrics pass (run `python scripts/verify_paper.py <paper> --corpus corpus_stats.json`)
+- ✅ AI detection < 15% if optional APIs configured (else skipped)
 - ✅ All factual claims verified or corrected
 - ✅ User approved all fact-checking adjustments
 
@@ -170,18 +171,15 @@ Overall Status: ✅ PUBLICATION-READY
 SECTION 1: AUTHENTICITY VERIFICATION
 ═════════════════════════════════════════════════════════════════════════════
 
-AI Detection Tests (Target: < 15% AI)
+AI Detection Tests (OPTIONAL — only if API keys set; default gate is local)
 ─────────────────────────────────────
-Tool 1: Originality.ai          8%      ✅ PASS
-Tool 2: Turnitin               12%      ✅ PASS
-Tool 3: GPTZero                11%      ✅ PASS
-Tool 4: Content at Scale        9%      ✅ PASS
+Originality.ai          {{originality_pct}}      (skipped if no key)
+GPTZero                 {{gptzero_pct}}          (skipped if no key)
 
-Average Score: 10%              ✅ PASS
+Average Score: {{avg_detection}}    (target < 15% when run)
 
-Verdict: This paper demonstrates strong authenticity indicators. Writing style
-is consistent with human composition. Vocabulary variety and sentence structure
-variation indicate genuine authorship. Paper is NOT flagged as AI-generated.
+Verdict: Authentic voice preserved via measured corpus match. Detection scores
+are informational, not the objective.
 
 ═════════════════════════════════════════════════════════════════════════════
 SECTION 2: FACTUAL ACCURACY VERIFICATION
@@ -272,27 +270,18 @@ Status: ✅ FULL IEEE COMPLIANCE
 SECTION 5: QUALITY METRICS
 ═════════════════════════════════════════════════════════════════════════════
 
-Readability Analysis
+Readability Analysis (MEASURED — run scripts/verify_paper.py, fill placeholders)
 ────────────────────
-- Flesch Reading Ease: 45 (professional/technical)
-- Average Sentence Length: 18 words (good variety)
-- Paragraph Length: Varied (maintains interest)
-- Active Voice: 72% (strong)
-- Passive Voice: 28% (appropriate for technical writing)
+- Flesch Reading Ease: {{flesch_reading_ease}} (grade {{grade_level}})
+- Average Sentence Length: {{sentences.avg}} words (variance {{sentences.variance}})
+- Passive Voice: {{passive_pct}}%
+- Citations: {{citations}} | Abstract: {{abstract_words}} words
 
-Originality Metrics
+Originality / Style
 ───────────────────
-- Text similarity to training data: 12% (normal for technical papers)
-- Unique phrasing: 88%
-- Original findings: Clearly identified and supported
-- Proper distinction between literature and contributions
-
-Style Analysis
-──────────────
-- Authentic voice: ✅ Preserved throughout
-- Writing style consistency: 94% match to sample papers
-- Tone appropriateness: ✅ Professional and technical
-- Technical depth: ✅ Appropriate for target audience
+- AI-tell frequencies per 1000: {{ai_tells_per_1000}} (lower is better)
+- Style match to corpus: {{style_match_pct}}% (n/a if no corpus_stats.json)
+- Original findings clearly distinguished from cited literature
 
 ═════════════════════════════════════════════════════════════════════════════
 SECTION 6: RISK ASSESSMENT

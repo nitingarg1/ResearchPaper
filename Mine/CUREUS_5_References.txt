@@ -1,0 +1,16 @@
+[1] L. Trestioreanu, C. Nita-Rotaru, A. Malhotra, and R. State, “SPON: Enabling Resilient Inter-Ledgers Payments with an Intrusion-Tolerant Overlay,” in Proc. IEEE Conf. Communications and Network Security (CNS), Tempe, AZ, USA, 2021, pp. 1–9. doi: 10.1109/CNS53000.2021.9705048.
+[2] U.S. Department of the Treasury, “Treasury Announces Federal Government Will Phase Out Paper Checks,” 2025. [Online]. Available: https://home.treasury.gov/news/press-releases/sb0223
+[3] The White House, “Fact Sheet: Modernizing Payments To and From America’s Bank Account,” 2025. [Online]. Available: https://www.whitehouse.gov/fact-sheets/2025/03/fact-sheet-president-donald-j-trump-modernizes-payments-to-and-from-americas-bank-account/
+[4] T. Khiaonarong, H. Leinonen, and R. Rizaldy, “Operational Resilience in Digital Payments: Experiences and Issues,” IMF Working Paper No. 2021/288, International Monetary Fund, Dec. 2021. doi: 10.5089/9781616355913.001.
+[5] Committee on Payments and Market Infrastructures, “Fast payments – Enhancing the speed and availability of retail payments,” CPMI Report No. 154, Bank for International Settlements, Basel, Switzerland, Nov. 2016. [Online]. Available: https://www.bis.org/cpmi/publ/d154.htm
+[6] Federal Reserve Financial Services, “FedACH Processing Schedule,” Federal Reserve Banks, effective Sept. 12, 2022. [Online]. Available: https://www.frbservices.org/resources/resource-centers/same-day-ach/fedach-processing-schedule.html
+[7] L. Porcelli, “A Feature Engineering Approach for Business Impact-Oriented Failure Detection in Distributed Instant Payment Systems [PREPRINT],” arXiv, 2025. doi: 10.48550/arXiv.2510.21710.
+[8] Nacha, “Return Reason Code Guide,” Nacha, accessed 2026. [Online]. Available: https://www.nacha.org/products/return-reason-code-guide
+[9] Nacha, “ISO 20022 Guide to Mapping U.S. ACH Return Information,” Nacha, Aug. 2023. [Online]. Available: https://www.nacha.org/content/iso-20022-ach-mapping-guide
+[10] G. Ramalingam and K. Vaswani, “Fault Tolerance via Idempotence,” Microsoft Research, 2013. doi: 10.1145/2429069.2429100.
+[11] P. Helland, “Life beyond distributed transactions: an apostate’s opinion,” ACM Queue, vol. 14, no. 5, pp. 69–98, 2016. doi: 10.1145/3012426.3025012.
+[12] G. Hohpe and B. Woolf, Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions. Boston, MA, USA: Addison-Wesley, 2003. ISBN: 978-0-321-20068-6. [Online]. Available: https://www.enterpriseintegrationpatterns.com/
+[13] M. Kleppmann, Designing Data-Intensive Applications. Sebastopol, CA, USA: O’Reilly Media, 2017. [Online]. Available: https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/
+[14] C. Yao, M. Zhang, Q. Lin, B. C. Ooi, and J. Xu, “Scaling Distributed Transaction Processing and Recovery Based on Dependency Logging,” The VLDB Journal, vol. 27, no. 3, pp. 347–368, 2018. doi: 10.1007/s00778-018-0500-2.
+[15] H. Garcia-Molina and K. Salem, “Sagas,” in Proc. ACM SIGMOD Int. Conf. Management of Data, San Francisco, CA, USA, 1987, pp. 249–259. doi: 10.1145/38713.38742.
+[16] J. Gray and A. Reuter, Transaction Processing: Concepts and Techniques. San Francisco, CA, USA: Morgan Kaufmann, 1993. ISBN: 978-1-55860-190-1. [Online]. Available: https://search.worldcat.org/title/26013447

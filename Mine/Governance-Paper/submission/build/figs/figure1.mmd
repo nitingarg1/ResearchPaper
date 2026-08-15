@@ -1,0 +1,22 @@
+flowchart TD
+    A["1 Specification Authoring<br/>Spec + HLD + LLD"] --> B["2 Specification Review Gate<br/>minute HLD/LLD-style review<br/>approve as baseline"]
+    B --> C["3 Guided Generation<br/>LLM generates from baseline"]
+    C --> D["4 Drift Detection<br/>compare code vs. baseline<br/>flag any divergence"]
+    D -->|drift flagged| E["5 Reconciliation<br/>human decides;<br/>fix code or update documents"]
+    E -->|code corrected| F["Approved code<br/>checked in"]
+    E -.->|documents updated| B
+    D -->|no drift| F
+
+    BL[("Baseline:<br/>Spec + HLD + LLD")]
+    B -.-> BL
+    BL -.governs.-> C
+    BL -.governs.-> D
+    BL -.governs.-> E
+
+    style A fill:#e8f0fe,stroke:#4d90fe
+    style B fill:#fff4e5,stroke:#f0a030
+    style C fill:#e8f0fe,stroke:#4d90fe
+    style D fill:#fde8e8,stroke:#dd4b39
+    style E fill:#fff4e5,stroke:#f0a030
+    style F fill:#e8f5e9,stroke:#34a853
+    style BL fill:#f3e5f5,stroke:#8e44ad

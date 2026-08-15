@@ -1,0 +1,13 @@
+model,task,sample,arm,constraints,met,load_ok,n_files,spec_present
+opencode-mimo-v2.5-free,project_tracker,1,A_vibe,22,21,1,11,
+opencode-mimo-v2.5-free,project_tracker,1,A_spec,22,18,1,10,1
+opencode-mimo-v2.5-free,project_tracker,1,A_specvibe,22,21,1,23,1
+opencode-mimo-v2.5-free,project_tracker,2,A_vibe,22,17,1,6,
+opencode-mimo-v2.5-free,project_tracker,2,A_spec,22,19,1,25,1
+opencode-mimo-v2.5-free,project_tracker,2,A_specvibe,22,21,1,7,1
+opencode-mimo-v2.5-free,project_tracker,3,A_vibe,22,21,1,20,
+opencode-mimo-v2.5-free,project_tracker,3,A_spec,22,19,1,4,1
+opencode-mimo-v2.5-free,project_tracker,3,A_specvibe,22,21,1,10,1
+opencode-mimo-v2.5-free,project_tracker,4,A_vibe,22,17,1,11,
+opencode-mimo-v2.5-free,project_tracker,4,A_spec,22,21,1,10,1
+opencode-mimo-v2.5-free,project_tracker,4,A_specvibe,22,18,1,12,1
